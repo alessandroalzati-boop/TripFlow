@@ -22,6 +22,12 @@ func main() {
 	// Collega la prima API REST
 	http.HandleFunc("/api/health", healthHandler)
 
+	// Collega l'API per gestire i viaggi
+	// Collega l'API per gestire tutti i viaggi
+	http.HandleFunc("/api/trips", tripsHandler)
+
+	// Collega l'API per recuperare un singolo viaggio
+	http.HandleFunc("/api/trips/", tripByIDHandler)
 	fmt.Println("TripFlow disponibile su http://localhost:8080")
 
 	// Avvia il server HTTP

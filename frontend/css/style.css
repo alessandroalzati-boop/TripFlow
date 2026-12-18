@@ -914,3 +914,442 @@ button:focus-visible {
     object-fit: contain;
     border-radius: 10px;
 }
+
+
+/* =========================================
+   19. TRIP CREATION FORM
+   ========================================= */
+
+.cta-section {
+    padding: 100px 0;
+}
+
+.trip-form-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 40px;
+}
+
+.trip-form-heading h2 {
+    color: var(--white);
+    font-size: clamp(32px, 4vw, 44px);
+    margin-bottom: 15px;
+}
+
+.trip-form-heading p {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.trip-form {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 40px;
+    background: var(--white);
+    border-radius: 22px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 23px;
+}
+
+.form-group label {
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: var(--text);
+    font-size: 15px;
+    font-family: inherit;
+    transition: border-color var(--transition),
+                box-shadow var(--transition);
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(10, 147, 150, 0.12);
+}
+
+.form-group input::placeholder {
+    color: #94A3B8;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.trip-submit {
+    width: 100%;
+    border: none;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.trip-message {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* MOBILE FORM */
+
+@media (max-width: 600px) {
+
+    .trip-form {
+        padding: 25px 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+}
+
+/* 20. FIX COLORI MODULO */
+
+.trip-form-heading {
+    position: relative;
+    z-index: 2;
+}
+
+.trip-form-heading .section-label {
+    color: #FFFFFF !important;
+}
+
+.trip-form-heading h2 {
+    color: #FFFFFF !important;
+}
+
+.trip-form-heading p {
+    color: #FFFFFF !important;
+}
+
+.trip-form {
+    position: relative;
+    z-index: 2;
+    background: #FFFFFF !important;
+}
+
+.trip-form label {
+    color: #005F73 !important;
+}
+
+.trip-form input {
+    color: #212529 !important;
+    background-color: #FFFFFF !important;
+}
+
+.trip-form input::placeholder {
+    color: #64748B !important;
+}
+
+.trip-form input[type="date"] {
+    color: #212529 !important;
+}
+
+.trip-message {
+    color: #005F73;
+}
+
+/* =========================================
+   21. MY TRIPS - TRIP CARDS GRID
+   ========================================= */
+
+.my-trips {
+    background-color: #F8F9FA;
+}
+
+.trips-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 45px;
+}
+
+/* SINGOLA SCHEDA */
+
+.trip-card {
+    background-color: #FFFFFF;
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 8px 25px rgba(0, 95, 115, 0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* EFFETTO AL PASSAGGIO DEL MOUSE */
+
+.trip-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(0, 95, 115, 0.13);
+}
+
+/* TITOLO VIAGGIO */
+
+.trip-card h3 {
+    color: #005F73;
+    font-size: 1.35rem;
+    margin-bottom: 20px;
+}
+
+/* INFORMAZIONI */
+
+.trip-card p {
+    color: #64748B;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+/* BUDGET */
+
+.trip-card .trip-budget {
+    color: #0A9396;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #E2E8F0;
+}
+
+/* MESSAGGIO QUANDO NON CI SONO VIAGGI */
+
+.trips-empty {
+    color: #64748B;
+    text-align: center;
+    padding: 30px;
+    background-color: #FFFFFF;
+    border-radius: 15px;
+    grid-column: 1 / -1;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .trips-list {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .trip-card {
+        padding: 24px;
+    }
+
+}
+
+
+/* =========================================
+   22. TRIP CARD - DELETE BUTTON
+   ========================================= */
+
+.trip-card {
+    cursor: pointer;
+}
+
+.trip-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.trip-card-header h3 {
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+.trip-delete-button {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 10px;
+    background-color: #FFF1F1;
+    color: #DC2626;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.trip-delete-button svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.trip-delete-button:hover {
+    background-color: #FECACA;
+    transform: scale(1.08);
+}
+
+.trip-delete-button:focus-visible,
+.trip-card:focus-visible {
+    outline: 3px solid #0A9396;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   23. TRIP DETAILS POPUP
+   ========================================= */
+
+.trip-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.65);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.trip-modal.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.trip-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 40px;
+    border-radius: 20px;
+    background-color: #FFFFFF;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    transform: translateY(20px);
+    transition: transform 0.25s ease;
+}
+
+.trip-modal.active .trip-modal-content {
+    transform: translateY(0);
+}
+
+.trip-modal-content h2 {
+    color: #005F73;
+    margin-top: 12px;
+    margin-bottom: 28px;
+}
+
+.trip-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background-color: #F1F5F9;
+    color: #334155;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.trip-modal-close:hover {
+    background-color: #E2E8F0;
+}
+
+.trip-modal-details {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.trip-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 15px;
+    border-radius: 12px;
+    background-color: #F8F9FA;
+}
+
+.trip-detail-label {
+    color: #64748B;
+    font-size: 0.85rem;
+}
+
+.trip-detail-item strong {
+    color: #005F73;
+    font-size: 1.05rem;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+/* POPUP SU SMARTPHONE */
+
+@media (max-width: 600px) {
+
+    .trip-modal-content {
+        padding: 30px 22px;
+    }
+
+}
+
+
+/* =========================================
+   24. PAGINA I MIEI VIAGGI
+   ========================================= */
+
+.trip-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.trip-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-future {
+    color: #005F73;
+    background-color: #E0F2FE;
+}
+
+.status-ongoing {
+    color: #92400E;
+    background-color: #FEF3C7;
+}
+
+.status-past {
+    color: #166534;
+    background-color: #DCFCE7;
+}

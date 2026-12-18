@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="TripFlow: consulta i tuoi viaggi passati, presenti e futuri.">
+
+    <title>TripFlow | I miei viaggi</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/destinazioni.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <nav class="navbar container">
+
+            <a href="index.html#home" class="logo">
+                <img src="./assets/Logo_TripFlow.jpg" alt="Logo TripFlow">
+                <span>TripFlow</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#funzionalita">Funzionalità</a></li>
+                <li><a href="destinazioni.html" class="active">I miei viaggi</a></li>
+                <li><a href="index.html#contatti">Contatti</a></li>
+            </ul>
+
+            <a href="index.html#inizia" class="nav-button">Crea un viaggio</a>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="container hero-content">
+
+                <div class="hero-text">
+
+                    <span class="hero-label">
+                        IL TUO DIARIO DI VIAGGIO
+                    </span>
+
+                    <h1>
+                        Le tue avventure.
+                        <span>I tuoi ricordi.</span>
+                    </h1>
+
+                    <p>
+                        Ritrova tutti i viaggi che hai fatto,
+                        scopri quelli in programma e tieni
+                        tutto organizzato in un unico posto.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="index.html#inizia" class="button-primary">
+                            Organizza un viaggio
+                        </a>
+                    </div>
+
+                </div>
+
+               
+
+            </div>
+        </section>
+
+        <!-- RIEPILOGO -->
+        <section class="features section">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">IL TUO PERCORSO</span>
+
+                    <h2>
+                        Tutti i tuoi viaggi,
+                        <span>in un unico posto.</span>
+                    </h2>
+
+                    <p>
+                        Organizza il futuro e conserva
+                        i ricordi delle tue avventure passate.
+                    </p>
+                </div>
+
+                <div class="features-grid">
+
+                    <article class="feature-card">
+                        <div class="feature-icon">🧳</div>
+                        <h3 id="future-count">0</h3>
+                        <p>Viaggi da fare</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">✈️</div>
+                        <h3 id="ongoing-count">0</h3>
+                        <p>Viaggi in corso</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">📸</div>
+                        <h3 id="past-count">0</h3>
+                        <p>Viaggi completati</p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- VIAGGI DA FARE -->
+        <section class="my-trips section">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">LE PROSSIME AVVENTURE</span>
+
+                    <h2>Viaggi da fare.</h2>
+
+                    <p>
+                        Tutte le destinazioni che ti aspettano.
+                    </p>
+                </div>
+
+                <div class="trips-list" id="future-trips">
+                    <p class="trips-empty">Caricamento dei viaggi...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- VIAGGI IN CORSO -->
+        <section class="my-trips section">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">LA TUA AVVENTURA</span>
+
+                    <h2>Viaggi in corso.</h2>
+
+                    <p>
+                        I viaggi che stai vivendo in questo momento.
+                    </p>
+                </div>
+
+                <div class="trips-list" id="ongoing-trips">
+                    <p class="trips-empty">Caricamento dei viaggi...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- VIAGGI PASSATI -->
+        <section class="my-trips section">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">I TUOI RICORDI</span>
+
+                    <h2>Viaggi completati.</h2>
+
+                    <p>
+                        Tutte le avventure che hai già vissuto.
+                    </p>
+                </div>
+
+                <div class="trips-list" id="past-trips">
+                    <p class="trips-empty">Caricamento dei viaggi...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contatti">
+
+        <div class="container footer-content">
+
+            <a href="index.html#home" class="logo footer-logo">
+                <span class="logo-icon">✦</span>
+                <span>TripFlow</span>
+            </a>
+
+            <p>
+                Organizza i tuoi viaggi.
+                Esplora il mondo.
+                Vivi nuove esperienze.
+            </p>
+
+            <span class="footer-copy">
+                © 2026 Copyright by TripFlow
+            </span>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

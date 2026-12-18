@@ -27,6 +27,7 @@
                 <li><a href="#home">Home</a></li>
                 <li><a href="#funzionalita">Funzionalità</a></li>
                 <li><a href="#come-funziona">Come funziona</a></li>
+                <li><a href="destinazioni.html">I miei viaggi</a></li>
                 <li><a href="#contatti">Contatti</a></li>
             </ul>
 
@@ -86,9 +87,11 @@
                         </div>
 
                         <div class="travel-card-bottom">
-                            <span>PIANIFICA</span>
-                            <strong>ESPLORA IL MONDO →</strong>
-                        </div>
+                        <span>PIANIFICA</span>
+                        <a href="destinazioni.html" class="explore-link">
+                         ESPLORA IL MONDO →
+                        </a>
+</div>
 
                     </div>
                 </div>
@@ -233,22 +236,90 @@
 
             </div>
         </section>
+        <!-- I MIEI VIAGGI -->
+        <section class="my-trips section" id="miei-viaggi">
 
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">LE TUE AVVENTURE</span>
+
+                    <h2>I miei viaggi.</h2>
+
+                    <p>
+                        Ritrova tutti i tuoi viaggi e tieni sotto controllo
+                        le informazioni principali.
+                    </p>
+                </div>
+
+                <!-- ELENCO VIAGGI -->
+                <div class="trips-list" id="trips-list">
+
+                    <p class="trips-empty">
+                        Non hai ancora creato nessun viaggio.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
         <!-- CTA -->
+        <!-- CREA UN VIAGGIO -->
         <section class="cta-section" id="inizia">
 
-            <div class="container cta-content">
+            <div class="container">
 
-                <h2>Il tuo prossimo viaggio ti aspetta.</h2>
+                <div class="trip-form-heading">
+                    <span class="section-label">LA TUA PROSSIMA AVVENTURA</span>
 
-                <p>
-                    Inizia a organizzare le tue avventure
-                    con TripFlow.
-                </p>
+                    <h2>Crea il tuo viaggio.</h2>
 
-                <a href="#home" class="button-primary">
-                    Scopri TripFlow
-                </a>
+                    <p>
+                        Inserisci le informazioni principali
+                        e inizia a organizzare la tua avventura.
+                    </p>
+                </div>
+
+                <form class="trip-form" id="trip-form">
+
+                    <div class="form-group">
+                        <label for="trip-name">Nome del viaggio</label>
+                        <input type="text" id="trip-name" name="name" placeholder="Es. Vacanze estive" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="trip-destination">Destinazione</label>
+                        <input type="text" id="trip-destination" name="destination" placeholder="Es. Roma" required>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="trip-start">Data di partenza</label>
+                            <input type="date" id="trip-start" name="startDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="trip-end">Data di ritorno</label>
+                            <input type="date" id="trip-end" name="endDate" required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="trip-budget">Budget totale (€)</label>
+                        <input type="number" id="trip-budget" name="budget" placeholder="Es. 500" min="0.01" step="0.01"
+                            required>
+                    </div>
+
+                    <button type="submit" class="button-primary trip-submit">
+                        Crea il mio viaggio →
+                    </button>
+
+                    <p id="trip-message" class="trip-message" aria-live="polite"></p>
+
+                </form>
 
             </div>
 

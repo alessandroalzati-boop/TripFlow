@@ -198,6 +198,49 @@ The features described in this README represent the project's development goals 
 
 ---
 
+## 🛠️ Technologies
+
+TripFlow is being developed using modern web technologies and development tools.
+
+| Technology | Purpose | Official Documentation |
+|---|---|---|
+| **Go** | Backend development and REST API implementation | [Go Documentation](https://go.dev/doc/) |
+| **HTML5** | Web page structure | [MDN HTML](https://developer.mozilla.org/en-US/docs/Web/HTML) |
+| **CSS3** | Styling and responsive layouts | [MDN CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) |
+| **JavaScript** | Frontend interactivity and functionality | [MDN JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) |
+| **SQLite** | Database management and data storage | [SQLite Documentation](https://www.sqlite.org/docs.html) |
+| **Git & GitHub** | Version control and source code management | [Git Documentation](https://git-scm.com/doc) · [GitHub Documentation](https://docs.github.com/) |
+
+### Go Standard Library
+
+The Go backend initially uses packages from the official Go Standard Library, without relying on external web frameworks.
+
+| Go Package | Purpose | Documentation |
+|---|---|---|
+| `fmt` | Formatting and printing messages | [fmt](https://pkg.go.dev/fmt) |
+| `log` | Logging messages and errors | [log](https://pkg.go.dev/log) |
+| `net/http` | HTTP server and request handling | [net/http](https://pkg.go.dev/net/http) |
+| `encoding/json` | JSON encoding and decoding for API communication | [encoding/json](https://pkg.go.dev/encoding/json) |
+
+**Official Go Resources:**
+
+- [Go Official Website](https://go.dev/)
+- [Go Standard Library Documentation](https://pkg.go.dev/std)
+- [Go Source Code – Official Repository](https://go.dev/src/)
+- [Go Source Code – GitHub Repository](https://github.com/golang/go)
+
+### Project Architecture
+
+TripFlow follows a client-server architecture.
+
+The backend, developed in Go, handles application logic, data management and incoming requests through REST APIs.
+
+The frontend, built with HTML, CSS and JavaScript, provides the user interface through which users interact with the platform.
+
+SQLite is planned as the database solution for storing information related to users, trips and itineraries.
+
+In the future, the same REST API will also be reusable by a mobile application developed with Flutter.
+
 ## 👨‍💻 Author
 
 **Alessandro Alzati**

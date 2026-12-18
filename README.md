@@ -1,90 +1,91 @@
 # 🌍 TripFlow
 
-**TripFlow** è una piattaforma digitale progettata per semplificare e organizzare la pianificazione dei viaggi, offrendo in un unico ambiente gli strumenti necessari per gestire destinazioni, itinerari, alloggi, trasporti e spese.
+**TripFlow** is a digital platform designed to simplify and improve the way people plan and organize their trips. It provides a centralized environment for managing destinations, itineraries, accommodations, transportation and travel expenses.
 
-L'obiettivo del progetto è realizzare un'applicazione intuitiva e moderna che permetta agli utenti di pianificare i propri viaggi in modo ordinato, tenendo sotto controllo ogni dettaglio, dalla scelta della destinazione fino alla gestione del budget.
+The main goal of the project is to create an intuitive and modern application that allows users to organize every aspect of their journeys, from choosing a destination to managing their travel budget.
 
-Il progetto nasce con l'idea di riunire diverse funzionalità utili per chi viaggia, evitando di dover utilizzare numerosi servizi separati per organizzare un singolo viaggio.
+TripFlow aims to bring together several useful travel-planning tools into a single platform, reducing the need to rely on multiple separate services when organizing a trip.
+
+ Website Language: Italian
+---
+
+## ✨ Main Features
+
+TripFlow is designed to provide a variety of features dedicated to travel planning and management.
+
+### 🧭 Trip Management
+- Create and organize new trips.
+- Add destinations and relevant travel information.
+- Set departure and return dates.
+- View and manage planned trips.
+
+### 📍 Destinations and Places
+- Search and explore travel destinations.
+- Display locations on an interactive map.
+- Discover nearby attractions and points of interest.
+- Save interesting places within a trip.
+
+### 🏨 Accommodations
+- Add hotels and other accommodation options.
+- Store addresses, prices and useful information.
+- Organize accommodations associated with each trip.
+
+### 🗓️ Itinerary Planning
+- Create itineraries organized by day.
+- Add activities, attractions and places to visit.
+- Organize daily travel stops.
+- View and manage the daily travel schedule.
+
+### 💰 Budget Management
+- Set an overall travel budget.
+- Record travel expenses.
+- Categorize expenses.
+- Monitor the remaining available budget.
+- Organize expenses by individual traveler.
+
+### 🚆 Transportation and Routes
+- Explore different transportation options.
+- Compare car and train journeys.
+- Evaluate estimated travel times and costs.
+- Organize connections between stations, accommodations and destinations.
+
+### 👥 Shared Trips
+- Organize trips with other people.
+- Share trip information with other travelers.
+- Collaboratively manage itineraries and expenses.
 
 ---
 
-## ✨ Funzionalità principali
+## 🛠️ Technologies
 
-TripFlow è progettato per offrire diverse funzionalità dedicate alla pianificazione e alla gestione dei viaggi.
+TripFlow is being developed using modern web technologies and development tools.
 
-### 🧭 Gestione dei viaggi
-- Creazione e organizzazione di nuovi viaggi.
-- Inserimento della destinazione e delle relative informazioni.
-- Definizione delle date di partenza e ritorno.
-- Visualizzazione dei viaggi pianificati.
-
-### 📍 Destinazioni e luoghi
-- Ricerca e consultazione delle destinazioni.
-- Visualizzazione delle località su una mappa.
-- Individuazione di punti di interesse e luoghi da visitare.
-- Possibilità di salvare luoghi interessanti all'interno del proprio viaggio.
-
-### 🏨 Alloggi e strutture
-- Registrazione degli hotel e degli alloggi selezionati.
-- Memorizzazione di indirizzi, prezzi e informazioni utili.
-- Organizzazione delle strutture associate a ogni viaggio.
-
-### 🗓️ Pianificazione degli itinerari
-- Creazione di itinerari organizzati giorno per giorno.
-- Inserimento delle attività e delle attrazioni da visitare.
-- Organizzazione delle tappe del viaggio.
-- Consultazione del programma giornaliero.
-
-### 💰 Gestione del budget
-- Definizione di un budget complessivo.
-- Registrazione delle spese sostenute.
-- Suddivisione delle spese per categoria.
-- Monitoraggio del budget disponibile.
-- Possibilità di organizzare le spese per persona.
-
-### 🚆 Trasporti e spostamenti
-- Consultazione delle possibili soluzioni di trasporto.
-- Confronto tra spostamenti in automobile e in treno.
-- Valutazione di tempi e costi di percorrenza.
-- Organizzazione dei collegamenti tra stazioni, alloggi e destinazioni.
-
-### 👥 Viaggi condivisi
-- Possibilità di sviluppare strumenti per organizzare viaggi con altre persone.
-- Condivisione delle informazioni relative a un viaggio.
-- Gestione collaborativa degli itinerari e delle spese.
-
----
-
-## 🛠️ Tecnologie utilizzate
-
-Il progetto utilizza tecnologie web e strumenti di sviluppo moderni.
-
-| Tecnologia | Utilizzo |
+| Technology | Purpose |
 |---|---|
-| **Go** | Sviluppo del backend e delle API REST |
-| **HTML5** | Struttura delle pagine web |
-| **CSS3** | Stile grafico e layout responsive |
-| **JavaScript** | Interattività e gestione delle funzionalità frontend |
-| **SQLite** | Memorizzazione e gestione dei dati |
-| **Git e GitHub** | Versionamento e gestione del codice sorgente |
+| **Go** | Backend development and REST API implementation |
+| **HTML5** | Web page structure |
+| **CSS3** | Styling and responsive layouts |
+| **JavaScript** | Frontend interactivity and functionality |
+| **SQLite** | Database management and data storage |
+| **Git & GitHub** | Version control and source code management |
 
-### Architettura del progetto
+### Project Architecture
 
-TripFlow segue un'architettura client-server.
+TripFlow follows a client-server architecture.
 
-Il backend, sviluppato in Go, gestisce la logica applicativa, i dati e le richieste attraverso API REST.
+The backend, developed in Go, handles application logic, data management and incoming requests through REST APIs.
 
-Il frontend, realizzato con HTML, CSS e JavaScript, permette agli utenti di interagire con la piattaforma attraverso un'interfaccia web.
+The frontend, built with HTML, CSS and JavaScript, provides the user interface through which users interact with the platform.
 
-SQLite viene utilizzato come database per conservare le informazioni relative agli utenti e ai viaggi.
+SQLite is planned as the database solution for storing information related to users, trips and itineraries.
 
-In prospettiva, la stessa API REST potrà essere utilizzata anche da un'applicazione mobile sviluppata con Flutter.
+In the future, the same REST API will also be reusable by a mobile application developed with Flutter.
 
 ---
 
-## 📁 Struttura del progetto
+## 📁 Project Structure
 
-La struttura iniziale del repository è organizzata nel seguente modo:
+The repository is organized into separate directories for the backend, frontend and database:
 
 ```text
 TripFlow/
@@ -109,77 +110,75 @@ TripFlow/
 └── README.md
 ```
 
-Le cartelle sono organizzate per separare il backend, il frontend e la gestione dei dati, rendendo il progetto più semplice da mantenere ed espandere.
+This structure separates the different application components, making the project easier to maintain, develop and expand.
 
 ---
 
-## 🎨 Design e interfaccia
+## 🎨 Design and User Interface
 
-TripFlow utilizza uno stile grafico moderno, pulito e intuitivo, ispirato al mondo dei viaggi.
+TripFlow features a modern, clean and intuitive design inspired by travel and exploration.
 
-La palette ufficiale del progetto è composta da:
+The official color palette includes:
 
-| Colore | Codice | Utilizzo |
+| Color | Hex Code | Usage |
 |---|---|---|
-| Blu Oceano | `#005F73` | Header, menu e titoli |
-| Turchese | `#0A9396` | Icone, link e sezioni |
-| Arancione Tramonto | `#EE9B00` | Pulsanti e azioni principali |
-| Bianco Caldo | `#F8F9FA` | Sfondo principale |
-| Grigio Antracite | `#212529` | Testi |
+| Ocean Blue | `#005F73` | Header, navigation and headings |
+| Turquoise | `#0A9396` | Icons, links and sections |
+| Sunset Orange | `#EE9B00` | Primary action buttons |
+| Warm White | `#F8F9FA` | Main background |
+| Charcoal Gray | `#212529` | Text and content |
 
-L'interfaccia è progettata per essere responsive, adattandosi a computer, tablet e smartphone.
-
----
-
-## 🚀 Obiettivi del progetto
-
-TripFlow è un progetto in evoluzione, sviluppato progressivamente attraverso diverse fasi.
-
-Gli obiettivi principali sono:
-
-1. Realizzare l'interfaccia web principale.
-2. Sviluppare il backend in Go.
-3. Implementare le API REST per la comunicazione tra frontend e backend.
-4. Integrare il database SQLite.
-5. Aggiungere la gestione dei viaggi e degli itinerari.
-6. Integrare mappe e informazioni sui luoghi.
-7. Implementare strumenti per il confronto dei trasporti.
-8. Sviluppare funzionalità per la gestione degli utenti e dei viaggi condivisi.
-9. Valutare lo sviluppo di un'applicazione mobile con Flutter.
+The interface is designed to be responsive, adapting to desktop computers, tablets and smartphones.
 
 ---
 
-## ▶️ Avvio del progetto
+## 🚀 Development Roadmap
 
-### Requisiti
+TripFlow is being developed progressively through several stages.
 
-Per avviare il progetto in ambiente locale sono necessari:
+The main development goals are:
+
+1. Build the main web interface.
+2. Develop the backend using Go.
+3. Implement REST APIs for frontend-backend communication.
+4. Integrate the SQLite database.
+5. Implement trip and itinerary management.
+6. Integrate maps and location information.
+7. Develop transportation comparison features.
+8. Add user accounts and shared trip functionality.
+9. Explore the development of a Flutter mobile application.
+
+---
+
+## ▶️ Getting Started
+
+### Requirements
+
+To run the project locally, you need:
 
 - [Go](https://go.dev/dl/)
 - [Visual Studio Code](https://code.visualstudio.com/)
-- Un browser web moderno.
+- A modern web browser.
 
-### Avvio del backend
-
-Clonare il repository:
+### Clone the Repository
 
 ```bash
 git clone https://github.com/alessandroalzati-boop/tripflow.git
 ```
 
-Entrare nella cartella del progetto:
+### Navigate to the Project Directory
 
 ```bash
 cd tripflow
 ```
 
-Avviare il server Go:
+### Start the Backend Server
 
 ```bash
 go run ./backend
 ```
 
-Una volta avviato il server, la piattaforma sarà raggiungibile all'indirizzo:
+Once the server has started, the application will be available at:
 
 ```text
 http://localhost:8080
@@ -187,21 +186,23 @@ http://localhost:8080
 
 ---
 
-## 📌 Stato del progetto
+## 📌 Project Status
 
-**TripFlow è attualmente in fase di sviluppo.**
+**TripFlow is currently under active development.**
 
-La prima fase è dedicata alla realizzazione della struttura del progetto e dell'interfaccia web principale. Le funzionalità verranno implementate progressivamente, integrando frontend, backend e database.
+The initial development phase focuses on establishing the project structure and building the main web interface.
 
-Le funzionalità descritte rappresentano gli obiettivi progettuali e non necessariamente funzionalità già disponibili nella versione attuale.
+Additional features will be implemented progressively, integrating the frontend, backend and database.
+
+The features described in this README represent the project's development goals and may not yet be available in the current version.
 
 ---
 
-## 👨‍💻 Autore
+## 👨‍💻 Author
 
 **Alessandro Alzati**
 
-Progetto personale sviluppato utilizzando Go e tecnologie web, con l'obiettivo di approfondire lo sviluppo backend, la progettazione di API REST, la gestione dei database e la realizzazione di applicazioni web.
+TripFlow is a personal development project created to explore and improve skills in backend development, REST API design, database management and modern web application development.
 
 ---
 

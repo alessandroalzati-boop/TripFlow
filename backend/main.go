@@ -14,6 +14,11 @@ type HealthResponse struct {
 }
 
 func main() {
+	// Inizializza il database SQLite
+	initDatabase()
+	// Chiude la connessione quando il server termina.
+	defer db.Close()
+	//messaggio di verifica che sta procedendo all'avvio
 	fmt.Println("avvio del server TripFlow...")
 
 	// Collega il frontend HTML, CSS e JavaScript

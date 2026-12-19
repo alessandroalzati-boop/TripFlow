@@ -1,2 +1,7 @@
 # File eseguibile generato da Go
 backend.exe
+
+# Database SQLite
+tripflow.db
+tripflow.db-shm
+tripflow.db-wal

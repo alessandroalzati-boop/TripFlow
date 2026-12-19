@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="TripFlow: gestisci destinazioni, alloggi, itinerari, budget e trasporti del tuo viaggio.">
+
+    <title>Il mio viaggio | TripFlow</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+
+    <script src="./js/viaggio.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <nav class="navbar container">
+
+            <a href="index.html" class="logo">
+                <img src="./assets/Logo_TripFlow.jpg" alt="Logo TripFlow">
+                <span>TripFlow</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destinazioni.html">I miei viaggi</a></li>
+            </ul>
+
+            <a href="destinazioni.html" class="nav-button">
+                Torna ai viaggi
+            </a>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- INFORMAZIONI DEL VIAGGIO -->
+        <section class="section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        LA TUA AVVENTURA
+                    </span>
+
+                    <h1 id="trip-name">
+                        Caricamento del viaggio...
+                    </h1>
+
+                    <p id="trip-route">
+                        Recupero delle informazioni...
+                    </p>
+
+                    <p id="trip-dates"></p>
+
+                </div>
+
+                <!-- MENU DELLE FUNZIONALITÀ -->
+                <div class="features-grid">
+
+                    <a href="#destinazioni" class="feature-card">
+                        <div class="feature-icon">🌍</div>
+                        <h3>Destinazioni</h3>
+                        <p>Gestisci i luoghi da visitare.</p>
+                    </a>
+
+                    <a href="#alloggi" class="feature-card">
+                        <div class="feature-icon">🏨</div>
+                        <h3>Hotel e alloggi</h3>
+                        <p>Organizza le tue sistemazioni.</p>
+                    </a>
+
+                    <a href="#itinerari" class="feature-card">
+                        <div class="feature-icon">🗺️</div>
+                        <h3>Itinerari</h3>
+                        <p>Pianifica le tue giornate.</p>
+                    </a>
+
+                    <a href="#budget" class="feature-card">
+                        <div class="feature-icon">💶</div>
+                        <h3>Gestione budget</h3>
+                        <p>Controlla le tue spese.</p>
+                    </a>
+
+                    <a href="#trasporti" class="feature-card">
+                        <div class="feature-icon">🚆</div>
+                        <h3>Trasporti</h3>
+                        <p>Organizza gli spostamenti.</p>
+                    </a>
+
+                    <a href="#condivisione" class="feature-card">
+                        <div class="feature-icon">👥</div>
+                        <h3>Viaggi condivisi</h3>
+                        <p>Organizza il viaggio insieme agli altri.</p>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SEZIONE DESTINAZIONI -->
+        <section class="section" id="destinazioni">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <h2>🌍 Destinazioni</h2>
+                    <p>Gestisci le destinazioni e le tappe del viaggio.</p>
+                </div>
+
+                <!-- MODULO AGGIUNTA DESTINAZIONE -->
+                <div class="destination-form-container">
+
+                    <h3>Aggiungi una destinazione</h3>
+
+                    <form id="destination-form">
+
+                        <div class="form-group">
+
+                            <label for="destination-name">
+                                Nome destinazione
+                            </label>
+
+                            <input
+                                type="text"
+                                id="destination-name"
+                                placeholder="Es. Torre Eiffel"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="destination-description">
+                                Descrizione
+                            </label>
+
+                            <textarea
+                                id="destination-description"
+                                placeholder="Descrivi il luogo che vuoi visitare..."
+                            ></textarea>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="destination-address">
+                                Indirizzo
+                            </label>
+
+                            <input
+                                type="text"
+                                id="destination-address"
+                                placeholder="Es. Champ de Mars, Parigi"
+                            >
+
+                        </div>
+
+                        <button type="submit" class="btn-primary">
+                            Aggiungi destinazione
+                        </button>
+
+                        <p id="destination-message"></p>
+
+                    </form>
+
+                </div>
+
+                <!-- ELENCO DESTINAZIONI -->
+                <div class="destinations-list-container">
+
+                    <h3>Le tue destinazioni</h3>
+
+                    <div id="destinations-list">
+                        <p>Caricamento delle destinazioni...</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SEZIONE ALLOGGI -->
+        <section class="section" id="alloggi">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>🏨 Hotel e alloggi</h2>
+                    <p>Organizza le strutture in cui soggiornerai.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEZIONE ITINERARI -->
+        <section class="section" id="itinerari">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>🗺️ Itinerari</h2>
+                    <p>Pianifica le attività giorno per giorno.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEZIONE BUDGET -->
+        <section class="section" id="budget">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>💶 Gestione budget</h2>
+                    <p>Registra e controlla tutte le spese.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEZIONE TRASPORTI -->
+        <section class="section" id="trasporti">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>🚆 Trasporti</h2>
+                    <p>Gestisci i mezzi e gli spostamenti.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEZIONE CONDIVISIONE -->
+        <section class="section" id="condivisione">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>👥 Viaggi condivisi</h2>
+                    <p>Organizza il viaggio con altri partecipanti.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <a href="index.html" class="logo footer-logo">
+                <img src="./assets/Logo_TripFlow.jpg" alt="Logo TripFlow">
+                <span>TripFlow</span>
+            </a>
+
+            <p>
+                Organizza i tuoi viaggi.
+                Esplora il mondo.
+                Vivi nuove esperienze.
+            </p>
+
+            <span class="footer-copy">
+                © 2026 Copyright by TripFlow
+            </span>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

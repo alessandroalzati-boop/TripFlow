@@ -7,6 +7,7 @@ import (
 	_ "modernc.org/sqlite"
 )
 
+// Connessione al database TripFlow.
 var db *sql.DB
 
 func initDatabase() {
@@ -25,6 +26,7 @@ func initDatabase() {
 		log.Fatal("Errore connessione al DB:", err)
 	}
 
+	// Tabella dei viaggi.
 	query := `
     CREATE TABLE IF NOT EXISTS trips (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -36,12 +38,23 @@ func initDatabase() {
         end_date TEXT NOT NULL,
         budget REAL NOT NULL
     );
+
+    -- Tabella delle destinazioni collegate ai viaggi.
+    CREATE TABLE IF NOT EXISTS destinations (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        trip_id INTEGER NOT NULL,
+        name TEXT NOT NULL,
+        description TEXT NOT NULL DEFAULT '',
+        address TEXT NOT NULL DEFAULT '',
+        FOREIGN KEY (trip_id) REFERENCES trips(id)
+            ON DELETE CASCADE
+    );
     `
 
 	_, err = db.Exec(query)
 
 	if err != nil {
-		log.Fatal("Errore creazione tabella trips:", err)
+		log.Fatal("Errore creazione tabelle:", err)
 	}
 
 	log.Println("Database SQLite TripFlow collegato correttamente!")

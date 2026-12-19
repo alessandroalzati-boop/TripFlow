@@ -87,11 +87,11 @@
                         </div>
 
                         <div class="travel-card-bottom">
-                        <span>PIANIFICA</span>
-                        <a href="destinazioni.html" class="explore-link">
-                         ESPLORA IL MONDO →
-                        </a>
-</div>
+                            <span>PIANIFICA</span>
+                            <a href="destinazioni.html" class="explore-link">
+                                ESPLORA IL MONDO →
+                            </a>
+                        </div>
 
                     </div>
                 </div>
@@ -119,23 +119,23 @@
 
                 <div class="features-grid">
 
-                    <article class="feature-card">
+                    <a href="destinazioni.html" class="feature-card">
                         <div class="feature-icon">🌍</div>
                         <h3>Destinazioni</h3>
                         <p>
                             Scopri e salva i luoghi che vuoi visitare
                             durante il tuo viaggio.
                         </p>
-                    </article>
+                    </a>
 
-                    <article class="feature-card">
+                    <a href="hotel.html" class="feature-card">
                         <div class="feature-icon">🏨</div>
                         <h3>Hotel e alloggi</h3>
                         <p>
                             Organizza le tue sistemazioni e
                             tieni tutto sotto controllo.
                         </p>
-                    </article>
+                    </a>
 
                     <article class="feature-card">
                         <div class="feature-icon">🗺️</div>
@@ -236,34 +236,7 @@
 
             </div>
         </section>
-        <!-- I MIEI VIAGGI -->
-        <section class="my-trips section" id="miei-viaggi">
 
-            <div class="container">
-
-                <div class="section-heading">
-                    <span class="section-label">LE TUE AVVENTURE</span>
-
-                    <h2>I miei viaggi.</h2>
-
-                    <p>
-                        Ritrova tutti i tuoi viaggi e tieni sotto controllo
-                        le informazioni principali.
-                    </p>
-                </div>
-
-                <!-- ELENCO VIAGGI -->
-                <div class="trips-list" id="trips-list">
-
-                    <p class="trips-empty">
-                        Non hai ancora creato nessun viaggio.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </section>
         <!-- CTA -->
         <!-- CREA UN VIAGGIO -->
         <section class="cta-section" id="inizia">
@@ -281,69 +254,66 @@
                     </p>
                 </div>
 
-                
-<form class="trip-form" id="trip-form">
 
-    <div class="form-group">
-        <label for="trip-name">Nome del viaggio</label>
-        <input type="text" id="trip-name" name="name"
-            placeholder="Es. Vacanze estive" required>
-    </div>
+                <form class="trip-form" id="trip-form">
 
-    <h3 class="trip-section-title">Il tuo percorso</h3>
+                    <div class="form-group">
+                        <label for="trip-name">Nome del viaggio</label>
+                        <input type="text" id="trip-name" name="name" placeholder="Es. Vacanze estive" required>
+                    </div>
 
-    <!-- PARTENZA -->
-    <div class="form-group">
-        <label for="trip-origin">Luogo di partenza</label>
-        <input type="text" id="trip-origin" name="origin"
-            placeholder="Es. Torino" required>
-    </div>
+                    <h3 class="trip-section-title">Il tuo percorso</h3>
 
-    <!-- TAPPE INTERMEDIE -->
-    <div class="form-group">
-        <label>Tappe intermedie</label>
+                    <!-- PARTENZA -->
+                    <div class="form-group">
+                        <label for="trip-origin">Luogo di partenza</label>
+                        <input type="text" id="trip-origin" name="origin" placeholder="Es. Torino" required>
+                    </div>
 
-        <div id="trip-stops" class="trip-stops"></div>
+                    <!-- TAPPE INTERMEDIE -->
+                    <div class="form-group">
+                        <label>Tappe intermedie</label>
 
-        <button type="button" id="add-trip-stop" class="add-stop-button">
-            + Aggiungi una tappa
-        </button>
-    </div>
+                        <div id="trip-stops" class="trip-stops"></div>
 
-    <!-- DESTINAZIONE FINALE -->
-    <div class="form-group">
-        <label for="trip-destination">Destinazione finale</label>
-        <input type="text" id="trip-destination" name="destination"
-            placeholder="Es. Roma" required>
-    </div>
+                        <button type="button" id="add-trip-stop" class="add-stop-button">
+                            + Aggiungi una tappa
+                        </button>
+                    </div>
 
-    <div class="form-row">
+                    <!-- DESTINAZIONE FINALE -->
+                    <div class="form-group">
+                        <label for="trip-destination">Destinazione finale</label>
+                        <input type="text" id="trip-destination" name="destination" placeholder="Es. Roma" required>
+                    </div>
 
-        <div class="form-group">
-            <label for="trip-start">Data di partenza</label>
-            <input type="date" id="trip-start" name="startDate" required>
-        </div>
+                    <div class="form-row">
 
-        <div class="form-group">
-            <label for="trip-end">Data di ritorno</label>
-            <input type="date" id="trip-end" name="endDate" required>
-        </div>
+                        <div class="form-group">
+                            <label for="trip-start">Data di partenza</label>
+                            <input type="date" id="trip-start" name="startDate" required>
+                        </div>
 
-    </div>
+                        <div class="form-group">
+                            <label for="trip-end">Data di ritorno</label>
+                            <input type="date" id="trip-end" name="endDate" required>
+                        </div>
 
-    <div class="form-group">
-        <label for="trip-budget">Budget totale (€)</label>
-        <input type="number" id="trip-budget" name="budget"
-            placeholder="Es. 500" min="0.01" step="0.01" required>
-    </div>
+                    </div>
 
-    <button type="submit" class="button-primary trip-submit">
-        Crea il mio viaggio →
-    </button>
+                    <div class="form-group">
+                        <label for="trip-budget">Budget totale (€)</label>
+                        <input type="number" id="trip-budget" name="budget" placeholder="Es. 500" min="0.01" step="0.01"
+                            required>
+                    </div>
 
-    <p id="trip-message" class="trip-message" aria-live="polite"></p>
+                    <button type="submit" class="button-primary trip-submit">
+                        Crea il mio viaggio →
+                    </button>
 
-</form>
+                    <p id="trip-message" class="trip-message" aria-live="polite"></p>
+
+                </form>
 
 
             </div>
@@ -358,7 +328,7 @@
         <div class="container footer-content">
 
             <a href="#home" class="logo footer-logo">
-                 <img src="./assets/Logo_TripFlow.jpg" alt="Logo TripFlow">
+                <img src="./assets/Logo_TripFlow.jpg" alt="Logo TripFlow">
                 <span>TripFlow</span>
             </a>
 

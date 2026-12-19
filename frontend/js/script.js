@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
 
     // =========================================
@@ -9,54 +8,84 @@ document.addEventListener("DOMContentLoaded", () => {
     const navbar = document.querySelector(".navbar");
     const navLinks = document.querySelector(".nav-links");
 
+    const tripsList = document.querySelector("#trips-list");
+    const tripForm = document.querySelector("#trip-form");
+    const tripMessage = document.querySelector("#trip-message");
+    const tripStopsContainer = document.querySelector("#trip-stops");
+
+    const originInput = document.querySelector("#trip-origin");
+    const destinationInput = document.querySelector("#trip-destination");
+
     const prefersReducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     ).matches;
 
 
     // =========================================
-    // 2. ANIMAZIONI SCROLL REVEAL
+    // 2. FUNZIONI GENERALI
     // =========================================
 
-    const animatedElements = document.querySelectorAll(
-        ".hero-text, .hero-visual, .section-heading, " +
-        ".feature-card, .step-card, .cta-content, " +
-        ".trip-form-heading, .trip-form, .trips-list"
-    );
+    function formatDate(dateString) {
 
-    if (!prefersReducedMotion && "IntersectionObserver" in window) {
+        if (!dateString) return "Data non disponibile";
 
-        animatedElements.forEach((element, index) => {
+        const parts = dateString.split("-");
 
-            element.classList.add("reveal");
+        if (parts.length !== 3) return dateString;
 
-            if (element.classList.contains("feature-card")) {
-                element.style.transitionDelay = `${(index % 3) * 100}ms`;
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function formatBudget(budget) {
+
+        return new Intl.NumberFormat("it-IT", {
+            style: "currency",
+            currency: "EUR"
+        }).format(Number(budget) || 0);
+    }
+
+    function normalizeCity(city) {
+
+        return String(city || "")
+            .trim()
+            .toLocaleLowerCase("it-IT");
+    }
+
+    // Gestisce le tappe anche se arrivano come stringa JSON.
+    function getStops(trip) {
+
+        let stops = trip.stops;
+
+        if (typeof stops === "string") {
+
+            try {
+                stops = JSON.parse(stops);
+            } catch {
+                stops = stops.trim() ? [stops] : [];
             }
+        }
 
-            if (element.classList.contains("step-card")) {
-                element.style.transitionDelay = `${(index % 4) * 100}ms`;
-            }
-        });
+        if (!Array.isArray(stops)) {
+            return [];
+        }
 
-        const observer = new IntersectionObserver(
-            (entries, observer) => {
+        return stops
+            .map(stop => String(stop).trim())
+            .filter(stop => stop !== "");
+    }
 
-                entries.forEach(entry => {
+    // Crea il percorso completo.
+    function getCompleteRoute(trip) {
 
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("visible");
-                        observer.unobserve(entry.target);
-                    }
-                });
-            },
-            {
-                threshold: 0.15,
-                rootMargin: "0px 0px -40px 0px"
-            }
-        );
+        const origin = String(trip.origin || "").trim();
+        const destination = String(trip.destination || "").trim();
+        const stops = getStops(trip);
 
-        animatedElements.forEach(element => observer.observe(element));
+        return [
+            ...(origin ? [origin] : []),
+            ...stops,
+            ...(destination ? [destination] : [])
+        ];
     }
 
 
@@ -71,7 +100,9 @@ document.addEventListener("DOMContentLoaded", () => {
         header.classList.toggle("scrolled", window.scrollY > 50);
     }
 
-    window.addEventListener("scroll", updateHeader, { passive: true });
+    window.addEventListener("scroll", updateHeader, {
+        passive: true
+    });
 
     updateHeader();
 
@@ -163,7 +194,9 @@ document.addEventListener("DOMContentLoaded", () => {
         backToTop.classList.toggle("show", window.scrollY > 400);
     }
 
-    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    window.addEventListener("scroll", updateBackToTop, {
+        passive: true
+    });
 
     updateBackToTop();
 
@@ -203,64 +236,45 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =========================================
-    // 7. EFFETTO HOVER PULSANTI
+    // 7. ANIMAZIONI SCROLL REVEAL
     // =========================================
 
-    document.querySelectorAll(".btn, .nav-cta").forEach(button => {
+    const animatedElements = document.querySelectorAll(
+        ".hero-text, .hero-visual, .section-heading, " +
+        ".feature-card, .step-card, .trip-form-heading, " +
+        ".trip-form, .trips-list"
+    );
 
-        button.addEventListener("mouseenter", () => {
-            button.classList.add("hover-effect");
+    if (!prefersReducedMotion && "IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(
+            (entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.15,
+                rootMargin: "0px 0px -40px 0px"
+            }
+        );
+
+        animatedElements.forEach(element => {
+
+            element.classList.add("reveal");
+            observer.observe(element);
         });
-
-        button.addEventListener("mouseleave", () => {
-            button.classList.remove("hover-effect");
-        });
-    });
-
-
-    // =========================================
-    // 8. FUNZIONI GENERALI
-    // =========================================
-
-    const tripsList = document.querySelector("#trips-list");
-
-    const tripForm = document.querySelector("#trip-form");
-    const tripMessage = document.querySelector("#trip-message");
-
-    const tripStopsContainer = document.querySelector("#trip-stops");
-
-    const originInput = document.querySelector("#trip-origin");
-    const destinationInput = document.querySelector("#trip-destination");
-
-    function formatDate(dateString) {
-
-        if (!dateString) return "Data non disponibile";
-
-        const parts = dateString.split("-");
-
-        if (parts.length !== 3) return dateString;
-
-        return `${parts[2]}/${parts[1]}/${parts[0]}`;
-    }
-
-    function formatBudget(budget) {
-
-        return new Intl.NumberFormat("it-IT", {
-            style: "currency",
-            currency: "EUR"
-        }).format(Number(budget) || 0);
-    }
-
-    function normalizeCity(city) {
-
-        return String(city || "")
-            .trim()
-            .toLocaleLowerCase("it-IT");
     }
 
 
     // =========================================
-    // 9. CONTROLLO CITTA' DUPLICATE
+    // 8. CONTROLLO TAPPE DUPLICATE
     // =========================================
 
     function validateStopInput(input) {
@@ -291,9 +305,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         let valid = true;
 
-        const stopInputs = tripStopsContainer.querySelectorAll("input");
-
-        stopInputs.forEach(input => {
+        tripStopsContainer.querySelectorAll("input").forEach(input => {
 
             if (!validateStopInput(input)) {
                 valid = false;
@@ -317,18 +329,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =========================================
-    // 10. GESTIONE TAPPE INTERMEDIE
+    // 9. AGGIUNTA E RIMOZIONE TAPPE
     // =========================================
 
     function updateStopNumbers() {
 
         if (!tripStopsContainer) return;
 
-        const stopItems = tripStopsContainer.querySelectorAll(
+        const items = tripStopsContainer.querySelectorAll(
             ".trip-stop-item"
         );
 
-        stopItems.forEach((item, index) => {
+        items.forEach((item, index) => {
 
             const label = item.querySelector("label");
 
@@ -346,15 +358,12 @@ document.addEventListener("DOMContentLoaded", () => {
             tripStopsContainer.querySelectorAll(".trip-stop-item").length + 1;
 
         const stopGroup = document.createElement("div");
-
         stopGroup.className = "form-group trip-stop-item";
 
         const stopLabel = document.createElement("label");
-
         stopLabel.textContent = `Tappa intermedia ${stopNumber}`;
 
         const stopRow = document.createElement("div");
-
         stopRow.className = "trip-stop-row";
 
         const stopInput = document.createElement("input");
@@ -377,11 +386,8 @@ document.addEventListener("DOMContentLoaded", () => {
         removeButton.setAttribute("aria-label", "Rimuovi questa tappa");
         removeButton.title = "Rimuovi tappa";
 
-        stopRow.appendChild(stopInput);
-        stopRow.appendChild(removeButton);
-
-        stopGroup.appendChild(stopLabel);
-        stopGroup.appendChild(stopRow);
+        stopRow.append(stopInput, removeButton);
+        stopGroup.append(stopLabel, stopRow);
 
         tripStopsContainer.appendChild(stopGroup);
 
@@ -392,9 +398,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.addEventListener("click", event => {
 
-        const addButton = event.target.closest?.("#add-trip-stop");
-
-        if (addButton) {
+        if (event.target.closest("#add-trip-stop")) {
 
             event.preventDefault();
 
@@ -403,24 +407,22 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        const removeButton = event.target.closest?.(".remove-stop-button");
+        const removeButton = event.target.closest(".remove-stop-button");
 
         if (removeButton) {
 
-            event.preventDefault();
-
             const stopGroup = removeButton.closest(".trip-stop-item");
 
-            if (stopGroup) {
-                stopGroup.remove();
-                updateStopNumbers();
-            }
+            stopGroup?.remove();
+
+            updateStopNumbers();
+            updateAllStopValidations();
         }
     });
 
 
     // =========================================
-    // 11. POPUP DETTAGLI VIAGGIO
+    // 10. CREAZIONE POPUP
     // =========================================
 
     const tripModal = document.createElement("div");
@@ -451,12 +453,11 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.appendChild(tripModal);
 
     const modalDetails = tripModal.querySelector(".trip-modal-details");
-
     const modalCloseButton = tripModal.querySelector(".trip-modal-close");
 
 
     // =========================================
-    // 12. CHIUSURA POPUP
+    // 11. CHIUSURA POPUP
     // =========================================
 
     function closeTripModal() {
@@ -488,106 +489,107 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =========================================
-    // 13. MOSTRA DETTAGLI VIAGGIO
+    // 12. MOSTRA DETTAGLI E PERCORSO COMPLETO
     // =========================================
 
-    async function showTripDetails(tripId) {
+    function showTripDetails(trip) {
 
-        modalDetails.textContent = "Caricamento dei dettagli...";
+        modalDetails.replaceChildren();
+
+        const details = [
+            ["Nome del viaggio", trip.name],
+            ["Luogo di partenza", trip.origin || "Non disponibile"],
+            ["Destinazione finale", trip.destination || "Non disponibile"],
+            ["Partenza", formatDate(trip.startDate)],
+            ["Ritorno", formatDate(trip.endDate)],
+            ["Budget", formatBudget(trip.budget)]
+        ];
+
+        details.forEach(([label, value]) => {
+
+            const item = document.createElement("div");
+            item.className = "trip-detail-item";
+
+            const detailLabel = document.createElement("span");
+            detailLabel.className = "trip-detail-label";
+            detailLabel.textContent = label;
+
+            const detailValue = document.createElement("strong");
+            detailValue.textContent = value;
+
+            item.append(detailLabel, detailValue);
+
+            modalDetails.appendChild(item);
+        });
+
+        // Sezione percorso.
+
+        const routeTitle = document.createElement("h3");
+        routeTitle.className = "trip-route-title";
+        routeTitle.textContent = "Il percorso del viaggio";
+
+        modalDetails.appendChild(routeTitle);
+
+        const route = getCompleteRoute(trip);
+
+        if (route.length > 0) {
+
+            const routeList = document.createElement("div");
+            routeList.className = "trip-route-list";
+
+            route.forEach((place, index) => {
+
+                const routeItem = document.createElement("div");
+                routeItem.className = "trip-route-item";
+
+                const number = document.createElement("span");
+                number.className = "trip-route-number";
+                number.textContent = index + 1;
+
+                const information = document.createElement("div");
+                information.className = "trip-route-information";
+
+                const label = document.createElement("span");
+                label.className = "trip-detail-label";
+
+                if (index === 0) {
+                    label.textContent = "Partenza";
+                } else if (index === route.length - 1) {
+                    label.textContent = "Destinazione finale";
+                } else {
+                    label.textContent = `Tappa intermedia ${index}`;
+                }
+
+                const name = document.createElement("strong");
+                name.textContent = place;
+
+                information.append(label, name);
+                routeItem.append(number, information);
+
+                routeList.appendChild(routeItem);
+            });
+
+            modalDetails.appendChild(routeList);
+
+        } else {
+
+            const emptyMessage = document.createElement("p");
+            emptyMessage.textContent = "Percorso non disponibile.";
+
+            modalDetails.appendChild(emptyMessage);
+        }
 
         tripModal.classList.add("active");
         tripModal.setAttribute("aria-hidden", "false");
 
         document.body.classList.add("modal-open");
 
-        try {
-
-            const response = await fetch(`/api/trips/${tripId}`);
-
-            if (!response.ok) {
-                throw new Error("Impossibile recuperare i dettagli.");
-            }
-
-            const trip = await response.json();
-
-            modalDetails.replaceChildren();
-
-            const details = [
-                ["Nome del viaggio", trip.name],
-                ["Luogo di partenza", trip.origin || "Non disponibile"],
-                ["Destinazione finale", trip.destination || "Non disponibile"],
-                ["Partenza", formatDate(trip.startDate)],
-                ["Ritorno", formatDate(trip.endDate)],
-                ["Budget", formatBudget(trip.budget)]
-            ];
-
-            details.forEach(([label, value]) => {
-
-                const item = document.createElement("div");
-                item.className = "trip-detail-item";
-
-                const detailLabel = document.createElement("span");
-                detailLabel.className = "trip-detail-label";
-                detailLabel.textContent = label;
-
-                const detailValue = document.createElement("strong");
-                detailValue.textContent = value;
-
-                item.appendChild(detailLabel);
-                item.appendChild(detailValue);
-
-                modalDetails.appendChild(item);
-            });
-
-            const stops = Array.isArray(trip.stops)
-                ? trip.stops.filter(stop => String(stop).trim() !== "")
-                : [];
-
-            const stopsTitle = document.createElement("h3");
-            stopsTitle.textContent = "Tappe intermedie";
-
-            modalDetails.appendChild(stopsTitle);
-
-            if (stops.length > 0) {
-
-                stops.forEach((stop, index) => {
-
-                    const item = document.createElement("div");
-                    item.className = "trip-detail-item";
-
-                    const label = document.createElement("span");
-                    label.className = "trip-detail-label";
-                    label.textContent = `Tappa ${index + 1}`;
-
-                    const value = document.createElement("strong");
-                    value.textContent = stop;
-
-                    item.appendChild(label);
-                    item.appendChild(value);
-
-                    modalDetails.appendChild(item);
-                });
-
-            } else {
-
-                const emptyMessage = document.createElement("p");
-                emptyMessage.textContent = "Nessuna tappa intermedia.";
-
-                modalDetails.appendChild(emptyMessage);
-            }
-
-        } catch (error) {
-
-            console.error("Errore nel recupero dei dettagli:", error);
-
-            modalDetails.textContent =
-                "Non è stato possibile caricare i dettagli del viaggio.";
-        }
+        modalCloseButton.focus();
     }
 
 
     // =========================================
-    // 14. ELIMINA VIAGGIO
+    // 13. ELIMINAZIONE VIAGGIO
     // =========================================
 
     async function deleteTrip(tripId, tripName) {
@@ -612,8 +614,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             await loadTrips();
 
-            console.log("Viaggio eliminato:", tripId);
-
         } catch (error) {
 
             console.error("Errore durante l'eliminazione:", error);
@@ -624,7 +624,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =========================================
-    // 15. CREA SCHEDA VIAGGIO
+    // 14. CREAZIONE CARD VIAGGIO
     // =========================================
 
     function createTripCard(trip) {
@@ -640,8 +640,8 @@ document.addEventListener("DOMContentLoaded", () => {
             `Visualizza i dettagli di ${trip.name}`
         );
 
-        const cardHeader = document.createElement("div");
-        cardHeader.className = "trip-card-header";
+        const header = document.createElement("div");
+        header.className = "trip-card-header";
 
         const title = document.createElement("h3");
         title.textContent = trip.name;
@@ -650,7 +650,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         deleteButton.className = "trip-delete-button";
         deleteButton.type = "button";
-
         deleteButton.setAttribute(
             "aria-label",
             `Elimina il viaggio ${trip.name}`
@@ -675,34 +674,31 @@ document.addEventListener("DOMContentLoaded", () => {
             deleteTrip(trip.id, trip.name);
         });
 
-        cardHeader.appendChild(title);
-        cardHeader.appendChild(deleteButton);
+        header.append(title, deleteButton);
 
-        // Percorso completo
+        // Percorso completo nella scheda.
 
         const destination = document.createElement("p");
         destination.className = "trip-destination";
 
-        const origin = trip.origin?.trim() || "Partenza non disponibile";
+        const completeRoute = getCompleteRoute(trip);
 
-        const finalDestination =
-            trip.destination?.trim() || "Destinazione non disponibile";
+        destination.textContent = completeRoute.length > 0
+            ? `📍 ${completeRoute.join(" → ")}`
+            : "📍 Percorso non disponibile";
 
-        const stops = Array.isArray(trip.stops)
-            ? trip.stops.filter(stop =>
-                typeof stop === "string" && stop.trim() !== ""
-            )
-            : [];
+        // Informazioni tappe.
 
-        const completeRoute = [
-            origin,
-            ...stops,
-            finalDestination
-        ];
+        const stops = getStops(trip);
 
-        destination.textContent = `📍 ${completeRoute.join(" → ")}`;
+        const stopsInfo = document.createElement("p");
+        stopsInfo.className = "trip-stops-info";
 
-        // Date
+        stopsInfo.textContent = stops.length > 0
+            ? `📌 ${stops.length} ${stops.length === 1 ? "tappa intermedia" : "tappe intermedie"}`
+            : "📌 Nessuna tappa intermedia";
+
+        // Date.
 
         const dates = document.createElement("p");
         dates.className = "trip-dates";
@@ -710,37 +706,17 @@ document.addEventListener("DOMContentLoaded", () => {
         dates.textContent =
             `📅 ${formatDate(trip.startDate)} - ${formatDate(trip.endDate)}`;
 
-        // Budget
+        // Budget.
 
         const budget = document.createElement("p");
         budget.className = "trip-budget";
 
         budget.textContent = `Budget: ${formatBudget(trip.budget)}`;
 
-        card.appendChild(cardHeader);
-        card.appendChild(destination);
-
-        // Informazioni sulle tappe
-
-        const stopsInfo = document.createElement("p");
-        stopsInfo.className = "trip-stops-info";
-
-        if (stops.length > 0) {
-
-            stopsInfo.textContent =
-                `📌 Tappe intermedie: ${stops.join(" → ")}`;
-
-        } else {
-
-            stopsInfo.textContent = "📌 Nessuna tappa intermedia";
-        }
-
-        card.appendChild(stopsInfo);
-        card.appendChild(dates);
-        card.appendChild(budget);
+        card.append(header, destination, stopsInfo, dates, budget);
 
         card.addEventListener("click", () => {
-            showTripDetails(trip.id);
+            showTripDetails(trip);
         });
 
         card.addEventListener("keydown", event => {
@@ -752,7 +728,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 event.preventDefault();
 
-                showTripDetails(trip.id);
+                showTripDetails(trip);
             }
         });
 
@@ -761,7 +737,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =========================================
-    // 16. CARICA TUTTI I VIAGGI
+    // 15. CARICAMENTO VIAGGI
     // =========================================
 
     async function loadTrips() {
@@ -814,7 +790,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =========================================
-    // 17. CREA NUOVO VIAGGIO
+    // 16. CREAZIONE NUOVO VIAGGIO
     // =========================================
 
     if (tripForm && tripMessage) {
@@ -824,13 +800,10 @@ document.addEventListener("DOMContentLoaded", () => {
             event.preventDefault();
 
             const name = document.querySelector("#trip-name").value.trim();
-
             const origin = originInput.value.trim();
-
             const destination = destinationInput.value.trim();
 
             const startDate = document.querySelector("#trip-start").value;
-
             const endDate = document.querySelector("#trip-end").value;
 
             const stops = Array.from(
@@ -841,9 +814,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 document.querySelector("#trip-budget").value
             );
 
-            if (!name) {
+            if (!name || !origin || !destination) {
 
-                tripMessage.textContent = "Inserisci il nome del viaggio.";
+                tripMessage.textContent =
+                    "Completa il nome, la partenza e la destinazione.";
+
                 return;
             }
 
@@ -864,14 +839,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            if (!origin || !destination) {
-
-                tripMessage.textContent =
-                    "Inserisci il luogo di partenza e la destinazione finale.";
-
-                return;
-            }
-
             if (stops.some(stop => stop === "")) {
 
                 tripMessage.textContent =
@@ -883,19 +850,21 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!validateAllStops()) {
 
                 tripMessage.textContent =
-                    "Una tappa intermedia coincide con la partenza o la destinazione finale.";
+                    "Una tappa coincide con la partenza o la destinazione finale.";
 
                 return;
             }
 
-            // Controlla anche che le tappe non siano duplicate tra loro.
+            const allCities = [
+                normalizeCity(origin),
+                ...stops.map(normalizeCity),
+                normalizeCity(destination)
+            ];
 
-            const normalizedStops = stops.map(normalizeCity);
-
-            if (new Set(normalizedStops).size !== normalizedStops.length) {
+            if (new Set(allCities).size !== allCities.length) {
 
                 tripMessage.textContent =
-                    "Non puoi inserire due volte la stessa città nelle tappe intermedie.";
+                    "Non puoi inserire due volte la stessa città nel percorso.";
 
                 return;
             }
@@ -971,10 +940,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // =========================================
-    // 18. AVVIO JAVASCRIPT
-    // =========================================
-
-    console.log("TripFlow JavaScript inizializzato correttamente!");
+    console.log("TripFlow Home inizializzata correttamente!");
 
 });

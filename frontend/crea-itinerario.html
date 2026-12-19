@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Crea e organizza il tuo itinerario di viaggio con TripFlow.">
+
+    <title>Crea itinerario | TripFlow</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        defer>
+    </script>
+
+    <script src="./js/crea-itinerario.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <nav class="navbar container">
+
+            <a href="index.html" class="logo">
+                <img src="./assets/Logo_TripFlow.jpg" alt="Logo TripFlow">
+                <span>TripFlow</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="itinerari.html">Itinerari</a></li>
+                <li><a href="destinazioni.html">I miei viaggi</a></li>
+            </ul>
+
+            <a href="itinerari.html" class="nav-button">
+                Torna agli itinerari
+            </a>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="section create-itinerary-page">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        PIANIFICA IL TUO VIAGGIO
+                    </span>
+
+                    <h1>🗺️ Crea il tuo itinerario</h1>
+
+                    <p id="trip-information">
+                        Caricamento del viaggio...
+                    </p>
+
+                </div>
+
+                <div class="itinerary-planner">
+
+                    <!-- PANNELLO SINISTRO -->
+                    <aside class="itinerary-sidebar">
+
+                        <h2>Le tue tappe</h2>
+
+                        <p>
+                            Cerca una località e aggiungila
+                            al tuo itinerario.
+                        </p>
+
+                        <!-- NOME ITINERARIO -->
+                        <div class="itinerary-search">
+
+                            <label for="plan-name">
+                                Nome itinerario
+                            </label>
+
+                            <input
+                                type="text"
+                                id="plan-name"
+                                placeholder="Es. Giornata a Roma"
+                                maxlength="100">
+
+                        </div>
+
+                        <!-- MEZZO DI TRASPORTO -->
+                        <div class="itinerary-search">
+
+                            <label for="plan-transport">
+                                Mezzo di trasporto
+                            </label>
+
+                            <select id="plan-transport">
+
+                                <option value="foot">
+                                    A piedi
+                                </option>
+
+                                <option value="car">
+                                    Automobile
+                                </option>
+
+                                <option value="bike">
+                                    Bicicletta
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- RICERCA -->
+                        <div class="itinerary-search">
+
+                            <label for="place-search">
+                                Cerca una località
+                            </label>
+
+                            <input
+                                type="text"
+                                id="place-search"
+                                placeholder="Es. Colosseo, Roma">
+
+                            <button
+                                type="button"
+                                id="search-place"
+                                class="btn-primary">
+
+                                Cerca località
+
+                            </button>
+
+                        </div>
+
+                        <!-- RISULTATI -->
+                        <div
+                            id="search-results"
+                            class="search-results"
+                            aria-live="polite">
+                        </div>
+
+                        <!-- MESSAGGI MAPPA -->
+                        <p
+                            id="map-message"
+                            class="map-message"
+                            aria-live="polite">
+                        </p>
+
+                        <!-- ELENCO TAPPE -->
+                        <div class="itinerary-stops-section">
+
+                            <h3>Località aggiunte</h3>
+
+                            <div id="itinerary-stops">
+
+                                <p class="empty-stops">
+                                    Non hai ancora aggiunto tappe.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <!-- AZIONI -->
+                        <div class="itinerary-actions">
+
+                            <button
+                                type="button"
+                                id="clear-stops"
+                                class="btn-secondary">
+
+                                Svuota itinerario
+
+                            </button>
+
+                            <button
+                                type="button"
+                                id="save-itinerary"
+                                class="btn-primary">
+
+                                Salva itinerario
+
+                            </button>
+
+                            <p
+                                id="save-message"
+                                aria-live="polite">
+                            </p>
+
+                        </div>
+
+                    </aside>
+
+                    <!-- MAPPA -->
+                    <div class="itinerary-map-container">
+
+                        <div id="itinerary-map"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <a href="index.html" class="logo footer-logo">
+                <img src="./assets/Logo_TripFlow.jpg" alt="Logo TripFlow">
+                <span>TripFlow</span>
+            </a>
+
+            <p>
+                Organizza i tuoi viaggi.
+                Esplora il mondo.
+                Vivi nuove esperienze.
+            </p>
+
+            <span class="footer-copy">
+                © 2026 Copyright by TripFlow
+            </span>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="TripFlow: crea, organizza e visualizza i tuoi itinerari di viaggio sulla mappa.">
+
+    <title>Itinerari | TripFlow</title>
+
+    <!-- CSS principale -->
+    <link rel="stylesheet" href="./css/style.css">
+
+    <!-- JavaScript -->
+    <script src="./js/itinerari.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <nav class="navbar container">
+
+            <a href="index.html#home" class="logo">
+                <img src="./assets/Logo_TripFlow.jpg" alt="Logo TripFlow">
+                <span>TripFlow</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destinazioni.html">Destinazioni</a></li>
+                <li><a href="hotel.html">Hotel e alloggi</a></li>
+            </ul>
+
+            <a href="destinazioni.html" class="nav-button">
+                I miei viaggi
+            </a>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="section itineraries-page">
+
+            <div class="container">
+
+                <!-- INTRODUZIONE -->
+                <div class="section-heading itinerary-intro">
+
+                    <span class="section-label">
+                        ORGANIZZA I TUOI SPOSTAMENTI
+                    </span>
+
+                    <h1>🗺️ I miei itinerari</h1>
+
+                    <p>
+                        Crea percorsi personalizzati, aggiungi le tappe
+                        che vuoi visitare e organizza ogni spostamento.
+                    </p>
+
+                </div>
+
+                <!-- CREAZIONE -->
+                <div class="itinerary-create-card">
+
+                    <h2>Crea un nuovo itinerario</h2>
+
+                    <p>
+                        Scegli un viaggio e pianifica il tuo percorso
+                        visualizzando tutte le località sulla mappa.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="btn-primary"
+                        id="create-itinerary">
+
+                        + Crea itinerario
+
+                    </button>
+
+                </div>
+
+                <!-- SELEZIONE VIAGGIO -->
+                <div
+                    id="trip-selection"
+                    class="itinerary-create-card"
+                    hidden>
+
+                    <h2>✈️ Seleziona il viaggio</h2>
+
+                    <p>
+                        Scegli per quale viaggio vuoi creare
+                        il tuo nuovo itinerario.
+                    </p>
+
+                    <div id="available-trips">
+
+                        <p>Caricamento dei viaggi...</p>
+
+                    </div>
+
+                </div>
+
+                <!-- ELENCO ITINERARI -->
+                <div class="section-heading">
+
+                    <h2>I tuoi percorsi</h2>
+
+                    <p>
+                        Qui troverai tutti gli itinerari
+                        associati ai tuoi viaggi.
+                    </p>
+
+                </div>
+
+                <div
+                    id="itineraries-list"
+                    class="itinerary-list">
+
+                    <div class="itinerary-empty">
+
+                        <div class="itinerary-empty-icon">
+                            🧭
+                        </div>
+
+                        <h3>Nessun itinerario disponibile</h3>
+
+                        <p>
+                            Non hai ancora creato un itinerario.
+                            Premi il pulsante qui sopra per iniziare.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <a href="index.html" class="logo footer-logo">
+                <img src="./assets/Logo_TripFlow.jpg" alt="Logo TripFlow">
+                <span>TripFlow</span>
+            </a>
+
+            <p>
+                Organizza i tuoi viaggi.
+                Esplora il mondo.
+                Vivi nuove esperienze.
+            </p>
+
+            <span class="footer-copy">
+                © 2026 Copyright by TripFlow
+            </span>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

@@ -32,14 +32,20 @@ func main() {
 	// API per gestire tutti i viaggi.
 	http.HandleFunc("/api/trips", tripsHandler)
 
-	// API per recuperare, modificare o eliminare un singolo viaggio.
+	// API per gestire un singolo viaggio.
 	http.HandleFunc("/api/trips/", tripByIDHandler)
 
-	// API per recuperare e aggiungere destinazioni.
+	// API per gestire le destinazioni.
 	http.HandleFunc("/api/destinations", destinationsHandler)
-
-	// API per eliminare una singola destinazione.
 	http.HandleFunc("/api/destinations/", destinationByIDHandler)
+
+	// API per gestire le attività giornaliere.
+	http.HandleFunc("/api/itineraries", itinerariesHandler)
+	http.HandleFunc("/api/itineraries/", itineraryByIDHandler)
+
+	// API per gestire i percorsi creati sulla mappa.
+	http.HandleFunc("/api/itinerary-plans", itineraryPlansHandler)
+	http.HandleFunc("/api/itinerary-plans/", itineraryPlanByIDHandler)
 
 	fmt.Println("TripFlow disponibile su http://localhost:8080")
 

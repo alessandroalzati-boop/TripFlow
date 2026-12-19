@@ -26,7 +26,7 @@ func initDatabase() {
 		log.Fatal("Errore connessione al DB:", err)
 	}
 
-	// Tabella dei viaggi.
+	// Tabelle di TripFlow.
 	query := `
     CREATE TABLE IF NOT EXISTS trips (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -39,7 +39,6 @@ func initDatabase() {
         budget REAL NOT NULL
     );
 
-    -- Tabella delle destinazioni collegate ai viaggi.
     CREATE TABLE IF NOT EXISTS destinations (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         trip_id INTEGER NOT NULL,
@@ -47,6 +46,44 @@ func initDatabase() {
         description TEXT NOT NULL DEFAULT '',
         address TEXT NOT NULL DEFAULT '',
         FOREIGN KEY (trip_id) REFERENCES trips(id)
+            ON DELETE CASCADE
+    );
+
+    -- Tabella degli itinerari giornalieri.
+    CREATE TABLE IF NOT EXISTS itineraries (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        trip_id INTEGER NOT NULL,
+        date TEXT NOT NULL,
+        name TEXT NOT NULL,
+        description TEXT NOT NULL DEFAULT '',
+        address TEXT NOT NULL DEFAULT '',
+        start_time TEXT NOT NULL,
+        end_time TEXT NOT NULL,
+        FOREIGN KEY (trip_id) REFERENCES trips(id)
+            ON DELETE CASCADE
+    );
+
+    -- Tabella dei percorsi creati sulla mappa.
+    CREATE TABLE IF NOT EXISTS itinerary_plans (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        trip_id INTEGER NOT NULL,
+        name TEXT NOT NULL DEFAULT 'Il mio itinerario',
+        transport TEXT NOT NULL DEFAULT 'foot',
+        FOREIGN KEY (trip_id) REFERENCES trips(id)
+            ON DELETE CASCADE
+    );
+
+    -- Tabella delle singole tappe.
+    CREATE TABLE IF NOT EXISTS itinerary_stops (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        itinerary_id INTEGER NOT NULL,
+        position INTEGER NOT NULL,
+        place_id TEXT NOT NULL DEFAULT '',
+        name TEXT NOT NULL,
+        address TEXT NOT NULL DEFAULT '',
+        latitude REAL NOT NULL,
+        longitude REAL NOT NULL,
+        FOREIGN KEY (itinerary_id) REFERENCES itinerary_plans(id)
             ON DELETE CASCADE
     );
     `

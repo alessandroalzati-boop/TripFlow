@@ -1749,3 +1749,618 @@ body.modal-open {
     }
 
 }
+
+
+/* =========================================
+   TRIPFLOW - SEZIONE ITINERARI
+========================================= */
+
+.itineraries-page {
+    padding: 50px 0;
+}
+
+.itinerary-intro {
+    margin-bottom: 35px;
+}
+
+/* CARD CREAZIONE E SELEZIONE */
+
+.itinerary-create-card {
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    margin-bottom: 35px;
+}
+
+.itinerary-create-card h2 {
+    margin-bottom: 12px;
+    color: #005F73;
+}
+
+.itinerary-create-card p {
+    margin-bottom: 20px;
+}
+
+/* ELENCO ITINERARI */
+
+.itinerary-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+/* NESSUN ITINERARIO */
+
+.itinerary-empty {
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 14px;
+    text-align: center;
+    border: 1px dashed #cbd5e1;
+}
+
+.itinerary-empty-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+/* CARD SINGOLO VIAGGIO */
+
+.itinerary-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.itinerary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
+}
+
+.itinerary-card h3 {
+    margin-bottom: 10px;
+    color: #005F73;
+}
+
+.itinerary-card p {
+    margin-bottom: 8px;
+}
+
+.itinerary-card button {
+    margin-top: 15px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .itineraries-page {
+        padding: 30px 0;
+    }
+
+    .itinerary-create-card {
+        padding: 20px;
+    }
+
+    .itinerary-empty {
+        padding: 25px 18px;
+    }
+
+}
+
+
+/* =========================================
+   TRIPFLOW - CREAZIONE ITINERARIO
+========================================= */
+
+.create-itinerary-page {
+    padding: 45px 0;
+}
+
+/* LAYOUT PRINCIPALE */
+
+.itinerary-planner {
+    display: grid;
+    grid-template-columns: 350px minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 30px;
+    align-items: stretch;
+}
+
+/* PANNELLO LATERALE */
+
+.itinerary-sidebar {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+.itinerary-sidebar h2 {
+    color: #005F73;
+    margin-bottom: 10px;
+}
+
+.itinerary-sidebar > p {
+    color: #64748b;
+    margin-bottom: 22px;
+}
+
+/* RICERCA */
+
+.itinerary-search {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.itinerary-search label {
+    font-weight: 600;
+    color: #212529;
+}
+
+.itinerary-search input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.itinerary-search input:focus {
+    outline: none;
+    border-color: #0A9396;
+    box-shadow: 0 0 0 3px rgba(10, 147, 150, 0.12);
+}
+
+.itinerary-search button {
+    width: 100%;
+}
+
+/* RISULTATI RICERCA */
+
+.search-results {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.search-result-item {
+    padding: 13px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    background: #f8fafc;
+}
+
+.search-result-item p {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+.search-result-item button {
+    width: 100%;
+}
+
+/* MESSAGGI */
+
+.map-message {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #005F73;
+}
+
+.map-message.error {
+    color: #c62828;
+}
+
+/* ELENCO TAPPE */
+
+.itinerary-stops-section {
+    margin-top: 28px;
+}
+
+.itinerary-stops-section h3 {
+    color: #005F73;
+    margin-bottom: 15px;
+}
+
+.itinerary-stop-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.itinerary-stop-info {
+    min-width: 0;
+}
+
+.itinerary-stop-info strong {
+    display: block;
+    color: #212529;
+    font-size: 14px;
+}
+
+.itinerary-stop-info span {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.remove-stop {
+    border: none;
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 7px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.remove-stop:hover {
+    background: #fecaca;
+}
+
+.empty-stops {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* AZIONI */
+
+.itinerary-actions {
+    margin-top: 20px;
+}
+
+.itinerary-actions button {
+    width: 100%;
+}
+
+/* MAPPA */
+
+.itinerary-map-container {
+    min-width: 0;
+    height: 650px;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+#itinerary-map {
+    width: 100%;
+    height: 100%;
+    min-height: 450px;
+    z-index: 1;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .itinerary-planner {
+        grid-template-columns: 1fr;
+    }
+
+    .itinerary-map-container {
+        height: 500px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .create-itinerary-page {
+        padding: 25px 0;
+    }
+
+    .itinerary-sidebar {
+        padding: 18px;
+    }
+
+    .itinerary-map-container {
+        height: 400px;
+    }
+
+}
+
+
+/* =========================================
+   TRIPFLOW - I MIEI ITINERARI
+   DESIGN PREMIUM
+========================================= */
+
+.itineraries-page {
+    padding: 75px 0 100px;
+}
+
+/* INTRODUZIONE */
+
+.itinerary-intro {
+    max-width: 760px;
+    margin-bottom: 45px;
+}
+
+.itinerary-intro h1 {
+    color: var(--primary);
+    font-size: clamp(34px, 5vw, 48px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 15px;
+}
+
+.itinerary-intro p {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+/* CREAZIONE ITINERARIO */
+
+.itinerary-create-card {
+    position: relative;
+    padding: 35px;
+    margin-bottom: 35px;
+    background: linear-gradient(120deg, #FFFFFF, #F0F9F9);
+    border: 1px solid #DCECEC;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.itinerary-create-card::after {
+    content: "🧭";
+    position: absolute;
+    right: 35px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 75px;
+    opacity: 0.12;
+    pointer-events: none;
+}
+
+.itinerary-create-card h2 {
+    position: relative;
+    z-index: 1;
+    color: var(--primary);
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.itinerary-create-card p {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+.itinerary-create-card button {
+    position: relative;
+    z-index: 1;
+    border: none;
+}
+
+/* SELEZIONE VIAGGIO */
+
+#trip-selection[hidden] {
+    display: none !important;
+}
+
+#available-trips {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+/* TITOLO I TUOI PERCORSI */
+
+.itineraries-page > .container > .section-heading:not(.itinerary-intro) {
+    margin: 65px auto 30px;
+}
+
+.itineraries-page > .container > .section-heading h2 {
+    color: var(--primary);
+}
+
+/* GRIGLIA ITINERARI */
+
+#itineraries-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+    align-items: stretch;
+}
+
+/* CARD ITINERARIO */
+
+#itineraries-list .itinerary-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    background: #FFFFFF;
+    border: 1px solid #E1EBED;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 95, 115, 0.07);
+    overflow: hidden;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+#itineraries-list .itinerary-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #005F73, #0A9396, #EE9B00);
+}
+
+#itineraries-list .itinerary-card:hover {
+    transform: translateY(-7px);
+    border-color: #0A9396;
+    box-shadow: 0 18px 38px rgba(0, 95, 115, 0.13);
+}
+
+/* TITOLO CARD */
+
+#itineraries-list .itinerary-card h3 {
+    color: var(--primary);
+    font-size: 22px;
+    font-weight: 800;
+    margin: 5px 0 20px;
+    overflow-wrap: anywhere;
+}
+
+/* INFORMAZIONI CARD */
+
+#itineraries-list .itinerary-card p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #52636A;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 5px 0;
+}
+
+/* ELENCO TAPPE */
+
+#itineraries-list .itinerary-card ol {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+    counter-reset: itinerary-stop;
+    padding: 0;
+    margin: 22px 0 0;
+}
+
+#itineraries-list .itinerary-card ol li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 13px;
+    background: #F1F8F8;
+    border: 1px solid #E1EEEE;
+    border-radius: 11px;
+    color: #344B50;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+#itineraries-list .itinerary-card ol li::before {
+    counter-increment: itinerary-stop;
+    content: counter(itinerary-stop);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* CARD DEI VIAGGI DA SELEZIONARE */
+
+#available-trips .itinerary-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 22px;
+    box-shadow: 0 5px 18px rgba(0, 95, 115, 0.06);
+}
+
+#available-trips .itinerary-card h3 {
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+#available-trips .itinerary-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+#available-trips .itinerary-card button {
+    margin-top: 15px;
+}
+
+/* NESSUN ITINERARIO */
+
+#itineraries-list .itinerary-empty {
+    grid-column: 1 / -1;
+    padding: 55px 25px;
+    text-align: center;
+    background: #FFFFFF;
+    border: 2px dashed #C5DEDF;
+    border-radius: 20px;
+}
+
+#itineraries-list .itinerary-empty-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+#itineraries-list .itinerary-empty h3 {
+    color: var(--primary);
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+#itineraries-list .itinerary-empty p {
+    color: var(--muted);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .itineraries-page {
+        padding: 45px 0 70px;
+    }
+
+    .itinerary-create-card {
+        padding: 25px;
+    }
+
+    .itinerary-create-card::after {
+        display: none;
+    }
+
+    #itineraries-list {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .itinerary-create-card {
+        padding: 22px;
+    }
+
+    #itineraries-list .itinerary-card {
+        padding: 23px;
+    }
+
+    .itinerary-intro h1 {
+        font-size: 32px;
+    }
+
+}

@@ -1,0 +1,331 @@
+/* =========================================
+   25. PERCORSO COMPLETO DEL VIAGGIO
+   ========================================= */
+
+/* Percorso mostrato nelle card */
+
+.trip-destination {
+    overflow-wrap: anywhere;
+    line-height: 1.8;
+}
+
+.trip-stops-info {
+    color: var(--secondary) !important;
+    font-weight: 700;
+    font-size: 0.9rem !important;
+}
+
+/* Titolo del percorso nel popup */
+
+.trip-route-title {
+    color: var(--primary);
+    font-size: 1.15rem;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+/* Elenco delle tappe */
+
+.trip-route-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+.trip-route-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    background: #F0F7F7;
+    border: 1px solid #DCECEC;
+    border-radius: 12px;
+}
+
+.trip-route-number {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #FFFFFF;
+    font-weight: 800;
+}
+
+.trip-route-information {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.trip-route-information strong {
+    color: var(--primary);
+    overflow-wrap: anywhere;
+}
+
+/* Link attivo nella navbar */
+
+.nav-links a.active {
+    color: var(--secondary);
+}
+
+/* Pulsante disabilitato durante la creazione */
+
+.trip-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Errore nei campi delle tappe */
+
+.trip-form input.input-error {
+    border-color: #DC2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.10);
+}
+
+
+
+/* =========================================
+   26. GESTIONE DESTINAZIONI
+   ========================================= */
+
+/* Contenitori principali */
+
+.destination-form-container,
+.destinations-list-container {
+    background: #FFFFFF;
+    padding: 36px;
+    margin-top: 30px;
+    border-radius: 20px;
+    border: 1px solid #E5ECEE;
+    box-shadow: 0 8px 30px rgba(0, 95, 115, 0.07);
+}
+
+/* Titoli */
+
+.destination-form-container h3,
+.destinations-list-container h3 {
+    color: var(--primary);
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-bottom: 26px;
+}
+
+/* Modulo */
+
+#destination-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* Gruppi dei campi */
+
+#destination-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Descrizione a tutta larghezza */
+
+#destination-form .form-group:nth-child(2) {
+    grid-column: 1 / -1;
+}
+
+/* Etichette */
+
+#destination-form label {
+    color: var(--primary);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+/* Campi */
+
+#destination-form input,
+#destination-form textarea {
+    width: 100%;
+    padding: 15px 17px;
+    border: 1px solid #DCE5E8;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background: #F9FBFC;
+    color: var(--text);
+    transition: all 0.25s ease;
+}
+
+/* Placeholder */
+
+#destination-form input::placeholder,
+#destination-form textarea::placeholder {
+    color: #94A3A8;
+}
+
+/* Focus */
+
+#destination-form input:focus,
+#destination-form textarea:focus {
+    outline: none;
+    border-color: var(--secondary);
+    background: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(10, 147, 150, 0.10);
+}
+
+/* Descrizione */
+
+#destination-form textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+/* Pulsante aggiunta */
+
+#destination-form .btn-primary {
+    grid-column: 1 / -1;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 26px;
+    background: var(--accent);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(238, 155, 0, 0.20);
+    transition: all 0.25s ease;
+}
+
+#destination-form .btn-primary:hover {
+    background: #D98D00;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(238, 155, 0, 0.25);
+}
+
+#destination-form .btn-primary:active {
+    transform: translateY(0);
+}
+
+#destination-form .btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Messaggi */
+
+#destination-message {
+    grid-column: 1 / -1;
+    min-height: 20px;
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Elenco destinazioni */
+
+#destinations-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+/* Singola scheda */
+
+.destination-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 26px;
+    background: linear-gradient(145deg, #F3FAFA, #FFFFFF);
+    border: 1px solid #DCECEC;
+    border-radius: 16px;
+    overflow-wrap: anywhere;
+    transition: all 0.25s ease;
+}
+
+.destination-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--secondary);
+    box-shadow: 0 10px 24px rgba(0, 95, 115, 0.09);
+}
+
+/* Nome destinazione */
+
+.destination-card h3 {
+    color: var(--primary);
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+/* Descrizione e indirizzo */
+
+.destination-card p {
+    color: #52636A;
+    font-size: 0.94rem;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+/* Pulsante eliminazione */
+
+.destination-delete-button {
+    margin-top: auto;
+    padding: 11px 17px;
+    background: #FFF1F1;
+    color: #C62828;
+    border: 1px solid #F3D0D0;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.destination-delete-button:hover {
+    background: #DC3545;
+    color: #FFFFFF;
+    border-color: #DC3545;
+}
+
+/* Smartphone e tablet */
+
+@media (max-width: 768px) {
+
+    .destination-form-container,
+    .destinations-list-container {
+        padding: 24px;
+    }
+
+    #destination-form {
+        grid-template-columns: 1fr;
+    }
+
+    #destination-form .form-group:nth-child(2),
+    #destination-form .btn-primary,
+    #destination-message {
+        grid-column: 1;
+    }
+
+    #destination-form .btn-primary {
+        width: 100%;
+    }
+
+    #destinations-list {
+        grid-template-columns: 1fr;
+    }
+
+}

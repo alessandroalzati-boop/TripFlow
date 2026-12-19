@@ -13,8 +13,123 @@
 
     <link rel="stylesheet" href="./css/style.css">
 
+    <!-- Libreria Leaflet -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Dimensioni della mappa -->
+    <style>
+        .itinerary-planner {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 24px;
+            margin-top: 30px;
+        }
+
+        .itinerary-sidebar {
+            background: #ffffff;
+            padding: 24px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+        }
+
+        .itinerary-search {
+            display: flex;
+            gap: 10px;
+            align-items: stretch;
+        }
+
+        .itinerary-search input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .itinerary-search button {
+            white-space: nowrap;
+        }
+
+        .itinerary-map-container {
+            min-width: 0;
+            overflow: hidden;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        #itinerary-map {
+            width: 100%;
+            height: 520px;
+            z-index: 1;
+        }
+
+        .itinerary-stops-list {
+            margin: 20px 0;
+        }
+
+        .itinerary-stop {
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+        }
+
+        .itinerary-stop strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .itinerary-stop button {
+            margin-top: 8px;
+        }
+
+        .itinerary-summary {
+            padding: 16px;
+            margin: 20px 0;
+            background: #f1f7f8;
+            border-radius: 10px;
+        }
+
+        .itinerary-summary p {
+            margin: 8px 0;
+        }
+
+        .itinerary-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 850px) {
+            .itinerary-planner {
+                grid-template-columns: 1fr;
+            }
+
+            #itinerary-map {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .itinerary-search {
+                flex-direction: column;
+            }
+
+            #itinerary-map {
+                height: 320px;
+            }
+        }
+    </style>
+
+    <!-- Leaflet deve essere caricato prima di viaggio.js -->
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        defer>
+    </script>
+
     <script src="./js/viaggio.js" defer></script>
+    <script src="./js/itinerario.js" defer></script>
 </head>
+
 
 <body>
 
@@ -81,10 +196,10 @@
                         <p>Organizza le tue sistemazioni.</p>
                     </a>
 
-                    <a href="#itinerari" class="feature-card">
+                    <a href="itinerari.html" class="feature-card">
                         <div class="feature-icon">🗺️</div>
                         <h3>Itinerari</h3>
-                        <p>Pianifica le tue giornate.</p>
+                        <p>Crea percorsi e visualizzali sulla mappa.</p>
                     </a>
 
                     <a href="#budget" class="feature-card">
@@ -121,7 +236,6 @@
                     <p>Gestisci le destinazioni e le tappe del viaggio.</p>
                 </div>
 
-                <!-- MODULO AGGIUNTA DESTINAZIONE -->
                 <div class="destination-form-container">
 
                     <h3>Aggiungi una destinazione</h3>
@@ -129,34 +243,36 @@
                     <form id="destination-form">
 
                         <div class="form-group">
-
                             <label for="destination-name">
                                 Nome destinazione
                             </label>
 
-                            <input type="text" id="destination-name" placeholder="Es. Torre Eiffel" required>
-
+                            <input
+                                type="text"
+                                id="destination-name"
+                                placeholder="Es. Torre Eiffel"
+                                required>
                         </div>
 
                         <div class="form-group">
-
                             <label for="destination-description">
                                 Descrizione
                             </label>
 
-                            <textarea id="destination-description"
+                            <textarea
+                                id="destination-description"
                                 placeholder="Descrivi il luogo che vuoi visitare..."></textarea>
-
                         </div>
 
                         <div class="form-group">
-
                             <label for="destination-address">
                                 Indirizzo
                             </label>
 
-                            <input type="text" id="destination-address" placeholder="Es. Champ de Mars, Parigi">
-
+                            <input
+                                type="text"
+                                id="destination-address"
+                                placeholder="Es. Champ de Mars, Parigi">
                         </div>
 
                         <button type="submit" class="btn-primary">
@@ -169,7 +285,6 @@
 
                 </div>
 
-                <!-- ELENCO DESTINAZIONI -->
                 <div class="destinations-list-container">
 
                     <h3>Le tue destinazioni</h3>
@@ -186,52 +301,247 @@
 
         <!-- SEZIONE ALLOGGI -->
         <section class="section" id="alloggi">
+
             <div class="container">
+
                 <div class="section-heading">
                     <h2>🏨 Hotel e alloggi</h2>
                     <p>Organizza le strutture in cui soggiornerai.</p>
                 </div>
+
             </div>
+
         </section>
 
-        <!-- SEZIONE ITINERARI -->
+        <!-- SEZIONE ITINERARI CON MAPPA -->
         <section class="section" id="itinerari">
+
             <div class="container">
+
                 <div class="section-heading">
-                    <h2>🗺️ Itinerari</h2>
-                    <p>Pianifica le attività giorno per giorno.</p>
+
+                    <span class="section-label">
+                        PIANIFICAZIONE DEL PERCORSO
+                    </span>
+
+                    <h2>🗺️ Crea il tuo itinerario</h2>
+
+                    <p>
+                        Aggiungi le località che vuoi visitare,
+                        scegli il mezzo di trasporto e organizza
+                        il tuo percorso sulla mappa.
+                    </p>
+
                 </div>
+
+                <!-- NOME E RICERCA -->
+                <div class="destination-form-container">
+
+                    <h3>Nuovo itinerario</h3>
+
+                    <div class="form-group">
+
+                        <label for="new-itinerary-name">
+                            Nome itinerario
+                        </label>
+
+                        <input
+                            type="text"
+                            id="new-itinerary-name"
+                            placeholder="Es. Alla scoperta di Roma">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="itinerary-place-search">
+                            Cerca una località
+                        </label>
+
+                        <div class="itinerary-search">
+
+                            <input
+                                type="text"
+                                id="itinerary-place-search"
+                                placeholder="Es. Colosseo, Roma">
+
+                            <button
+                                type="button"
+                                id="add-itinerary-place"
+                                class="btn-primary">
+                                Aggiungi tappa
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <p id="new-itinerary-message"></p>
+
+                </div>
+
+                <!-- MAPPA E PIANIFICAZIONE -->
+                <div class="itinerary-planner">
+
+                    <!-- PANNELLO TAPPE -->
+                    <div class="itinerary-sidebar">
+
+                        <h3>📍 Le tue tappe</h3>
+
+                        <p>
+                            Aggiungi almeno due località
+                            per creare un percorso.
+                        </p>
+
+                        <div
+                            id="itinerary-stops"
+                            class="itinerary-stops-list">
+
+                            <p>
+                                Non hai ancora aggiunto tappe.
+                            </p>
+
+                        </div>
+
+                        <!-- MEZZO DI TRASPORTO -->
+                        <div class="form-group">
+
+                            <label for="itinerary-transport">
+                                Mezzo di trasporto
+                            </label>
+
+                            <select id="itinerary-transport">
+
+                                <option value="foot">
+                                    🚶 A piedi
+                                </option>
+
+                                <option value="car">
+                                    🚗 Auto
+                                </option>
+
+                                <option value="bike">
+                                    🚴 Bicicletta
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- RIEPILOGO PERCORSO -->
+                        <div
+                            id="itinerary-summary"
+                            class="itinerary-summary">
+
+                            <h4>Riepilogo percorso</h4>
+
+                            <p>
+                                Distanza:
+                                <strong id="itinerary-distance">-</strong>
+                            </p>
+
+                            <p>
+                                Tempo stimato:
+                                <strong id="itinerary-duration">-</strong>
+                            </p>
+
+                        </div>
+
+                        <div class="itinerary-actions">
+
+                            <button
+                                type="button"
+                                id="save-itinerary"
+                                class="btn-primary">
+
+                                Salva itinerario
+
+                            </button>
+
+                            <button
+                                type="button"
+                                id="clear-itinerary"
+                                class="btn-primary">
+
+                                Svuota tappe
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- MAPPA -->
+                    <div class="itinerary-map-container">
+
+                        <div
+                            id="itinerary-map"
+                            aria-label="Mappa interattiva dell'itinerario">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ITINERARI SALVATI -->
+                <div class="destinations-list-container">
+
+                    <h3>📚 I miei itinerari salvati</h3>
+
+                    <div id="saved-itineraries-list">
+
+                        <p>
+                            Non hai ancora creato itinerari.
+                        </p>
+
+                    </div>
+
+                </div>
+
             </div>
+
         </section>
 
         <!-- SEZIONE BUDGET -->
         <section class="section" id="budget">
+
             <div class="container">
+
                 <div class="section-heading">
                     <h2>💶 Gestione budget</h2>
                     <p>Registra e controlla tutte le spese.</p>
                 </div>
+
             </div>
+
         </section>
 
         <!-- SEZIONE TRASPORTI -->
         <section class="section" id="trasporti">
+
             <div class="container">
+
                 <div class="section-heading">
                     <h2>🚆 Trasporti</h2>
                     <p>Gestisci i mezzi e gli spostamenti.</p>
                 </div>
+
             </div>
+
         </section>
 
         <!-- SEZIONE CONDIVISIONE -->
         <section class="section" id="condivisione">
+
             <div class="container">
+
                 <div class="section-heading">
                     <h2>👥 Viaggi condivisi</h2>
                     <p>Organizza il viaggio con altri partecipanti.</p>
                 </div>
+
             </div>
+
         </section>
 
     </main>

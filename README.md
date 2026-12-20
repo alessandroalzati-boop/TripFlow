@@ -134,6 +134,7 @@ Il progetto non richiede un passaggio di compilazione separato per il frontend.
 
 - L'applicazione è un progetto in sviluppo, pensato per l'esecuzione locale e la sperimentazione.
 - Non è presente un sistema di account o autenticazione per i viaggi personali e le relative API.
+- Il numero di telefono dei viaggi condivisi viene controllato solo nel formato (da 9 a 15 cifre, con `+` facoltativo): TripFlow non verifica che esista, sia raggiungibile o appartenga davvero a chi lo inserisce.
 - I viaggi condivisi sono consultabili pubblicamente; il codice proprietario protegge l'eliminazione dell'annuncio, ma non sostituisce un sistema completo di gestione degli utenti.
 - Non pubblicare dati personali reali in un'istanza esposta su Internet senza prima aggiungere autenticazione, protezioni adeguate e HTTPS.
 - Le mappe e la ricerca geografica dipendono da servizi esterni OpenStreetMap/Nominatim, soggetti a disponibilità e condizioni d'uso proprie.

@@ -5348,3 +5348,33 @@ body:has(.itineraries-page) .itinerary-create-card p {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* =========================================
+   TRIPFLOW - BANNER TRASPORTI
+   ========================================= */
+
+.budget-intro {
+    background:
+        linear-gradient(rgba(0, 63, 80, 0.72), rgba(0, 63, 80, 0.78)),
+        url("../assets/sfondo_budget.jpeg") center/cover no-repeat;
+
+    color: #FFFFFF;
+    padding: 90px 40px;
+    border-radius: 20px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.budget-intro .section-label {
+    color: #FFFFFF;
+}
+
+.budget-intro h1 {
+    color: #FFFFFF;
+}
+
+.budget-intro p {
+    color: #FFFFFF;
+    max-width: 650px;
+    margin: 15px auto 0;
+}

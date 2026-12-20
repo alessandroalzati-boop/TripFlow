@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="it">
 
@@ -55,14 +54,14 @@
                 <div class="section-heading budget-intro">
 
                     <span class="section-label">
-                        ORGANIZZA LE TUE SPESE
+                        ORGANIZZA I TUOI SPOSTAMENTI
                     </span>
 
-                    <h1>Gestione budget</h1>
+                    <h1>Trasporti</h1>
 
                     <p>
-                        Tieni sotto controllo le spese dei tuoi viaggi,
-                        organizza il budget e scopri quanto puoi ancora spendere.
+                        Organizza i trasporti dei tuoi viaggi,
+                        gestisci i tuoi spostamenti e tieni sotto controllo i costi.
                     </p>
 
                 </div>
@@ -81,8 +80,7 @@
                         <option value="">Seleziona un viaggio...</option>
                     </select>
 
-                    <p id="budget-trip-message" class="budget-message"
-                        aria-live="polite"></p>
+                    <p id="budget-trip-message" class="budget-message" aria-live="polite"></p>
 
                 </div>
 
@@ -181,11 +179,7 @@
                             <div class="form-group">
                                 <label for="expense-name">Descrizione</label>
 
-                                <input
-                                    type="text"
-                                    id="expense-name"
-                                    placeholder="Es. Prenotazione hotel"
-                                    required>
+                                <input type="text" id="expense-name" placeholder="Es. Prenotazione hotel" required>
                             </div>
 
                             <div class="form-group">
@@ -207,22 +201,14 @@
                             <div class="form-group">
                                 <label for="expense-amount">Importo (€)</label>
 
-                                <input
-                                    type="number"
-                                    id="expense-amount"
-                                    placeholder="Es. 50"
-                                    min="0.01"
-                                    step="0.01"
+                                <input type="number" id="expense-amount" placeholder="Es. 50" min="0.01" step="0.01"
                                     required>
                             </div>
 
                             <div class="form-group">
                                 <label for="expense-date">Data della spesa</label>
 
-                                <input
-                                    type="date"
-                                    id="expense-date"
-                                    required>
+                                <input type="date" id="expense-date" required>
                             </div>
 
                         </div>
@@ -231,8 +217,7 @@
                             + Aggiungi spesa
                         </button>
 
-                        <p id="expense-message" class="budget-message"
-                            aria-live="polite"></p>
+                        <p id="expense-message" class="budget-message" aria-live="polite"></p>
 
                     </form>
 
@@ -303,4 +288,5 @@
     </footer>
 
 </body>
+
 </html>

@@ -6243,3 +6243,1629 @@ body:has(.itineraries-page) .itinerary-create-card p {
     outline-offset: 3px;
 }
 
+
+/* =====================================================
+   TRIPFLOW - VIAGGI CONDIVISI
+===================================================== */
+
+/* HERO */
+
+.shared-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 100px 0;
+    background:
+        linear-gradient(110deg, rgba(0, 49, 62, 0.94), rgba(0, 95, 115, 0.78)),
+        url("../assets/Percorsi_sfondo.jpeg") center/cover no-repeat;
+    color: #FFFFFF;
+}
+
+.shared-hero-content {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.shared-label {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #EE9B00;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.shared-hero-text h1 {
+    max-width: 700px;
+    margin-bottom: 22px;
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.12;
+    font-weight: 800;
+}
+
+.shared-hero-text h1 span {
+    display: block;
+    color: #5ED5CC;
+}
+
+.shared-hero-text p {
+    max-width: 560px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.shared-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+.shared-button,
+.shared-button-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 24px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.shared-button {
+    background: #EE9B00;
+    color: #FFFFFF;
+}
+
+.shared-button:hover {
+    background: #D88B00;
+    transform: translateY(-3px);
+}
+
+.shared-button-outline {
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    color: #FFFFFF;
+}
+
+.shared-button-outline:hover {
+    background: #FFFFFF;
+    color: #005F73;
+}
+
+
+/* HERO CARD */
+
+.shared-hero-card {
+    padding: 38px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.shared-card-icon {
+    margin-bottom: 22px;
+    font-size: 55px;
+}
+
+.shared-hero-card > span {
+    color: #5ED5CC;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.shared-hero-card h2 {
+    margin: 15px 0;
+    font-size: 27px;
+    line-height: 1.3;
+}
+
+.shared-hero-card p {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.7;
+}
+
+
+/* SEZIONI GENERALI */
+
+.shared-info,
+.shared-search-section,
+.shared-publish-section {
+    padding: 85px 0;
+}
+
+.shared-info {
+    background: #FFFFFF;
+}
+
+.shared-search-section {
+    background: #F6F9FA;
+}
+
+.shared-publish-section {
+    background: #FFFFFF;
+}
+
+.shared-info .section-heading,
+.shared-search-section .section-heading,
+.shared-publish-section .section-heading {
+    margin-bottom: 42px;
+    text-align: center;
+}
+
+.shared-info .section-heading h2,
+.shared-search-section .section-heading h2,
+.shared-publish-section .section-heading h2 {
+    margin: 10px 0;
+    color: #003F50;
+    font-size: clamp(27px, 4vw, 38px);
+}
+
+.shared-info .section-heading p,
+.shared-search-section .section-heading p,
+.shared-publish-section .section-heading p {
+    color: #64748B;
+    line-height: 1.7;
+}
+
+
+/* COME FUNZIONA */
+
+.shared-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.shared-step {
+    padding: 32px 25px;
+    border: 1px solid #E8EEF0;
+    border-radius: 18px;
+    background: #FFFFFF;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 63, 80, 0.05);
+    transition: 0.3s ease;
+}
+
+.shared-step:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(0, 63, 80, 0.1);
+}
+
+.shared-step-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px;
+    border-radius: 18px;
+    background: #E5F5F4;
+    font-size: 32px;
+}
+
+.shared-step h3 {
+    margin-bottom: 12px;
+    color: #003F50;
+    font-size: 20px;
+}
+
+.shared-step p {
+    color: #64748B;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* FORM */
+
+.shared-form {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 35px;
+    border: 1px solid #E6ECEE;
+    border-radius: 20px;
+    background: #FFFFFF;
+    box-shadow: 0 12px 35px rgba(0, 63, 80, 0.07);
+}
+
+.shared-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 23px;
+}
+
+.shared-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.shared-form .form-group label {
+    color: #003F50;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.shared-form .form-group input,
+.shared-form .form-group select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #DCE5E8;
+    border-radius: 10px;
+    outline: none;
+    background: #FAFCFC;
+    color: #212529;
+    font-family: inherit;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.shared-form .form-group input:focus,
+.shared-form .form-group select:focus {
+    border-color: #0A9396;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(10, 147, 150, 0.12);
+}
+
+.shared-form .form-group input::placeholder {
+    color: #A0ADB3;
+}
+
+
+/* PULSANTI FORM */
+
+.shared-submit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 28px;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #005F73, #0A9396);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 95, 115, 0.17);
+    transition: 0.3s ease;
+}
+
+.shared-submit-button:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #003F50, #005F73);
+    box-shadow: 0 8px 20px rgba(0, 95, 115, 0.23);
+}
+
+.shared-submit-button:active {
+    transform: translateY(0);
+}
+
+
+/* RISULTATI */
+
+.shared-results {
+    max-width: 950px;
+    margin: 45px auto 0;
+}
+
+.shared-results-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.shared-results-heading h3 {
+    margin-top: 7px;
+    color: #003F50;
+    font-size: 24px;
+}
+
+.shared-results-count {
+    padding: 8px 13px;
+    border-radius: 20px;
+    background: #E5F5F4;
+    color: #005F73;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.shared-empty {
+    padding: 45px 20px;
+    border: 1px dashed #C9DADC;
+    border-radius: 18px;
+    background: #FFFFFF;
+    text-align: center;
+}
+
+.shared-empty-icon {
+    margin-bottom: 12px;
+    font-size: 42px;
+}
+
+.shared-empty h3 {
+    margin-bottom: 10px;
+    color: #003F50;
+}
+
+.shared-empty p {
+    color: #64748B;
+    line-height: 1.6;
+}
+
+
+/* NOTA PRIVACY */
+
+.shared-publish-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 25px;
+    padding: 16px;
+    border-radius: 12px;
+    background: #EAF7F6;
+}
+
+.shared-publish-note span {
+    font-size: 20px;
+}
+
+.shared-publish-note p {
+    color: #35636A;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* MESSAGGI */
+
+.shared-message {
+    margin-top: 15px;
+    color: #005F73;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* CTA FINALE */
+
+.shared-final-cta {
+    padding: 75px 20px;
+    background: linear-gradient(120deg, #003F50, #007F86);
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.shared-final-cta span {
+    color: #5ED5CC;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.shared-final-cta h2 {
+    margin: 15px 0;
+    font-size: clamp(27px, 4vw, 40px);
+}
+
+.shared-final-cta p {
+    max-width: 600px;
+    margin: 0 auto 25px;
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.7;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .shared-hero-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .shared-hero {
+        padding: 75px 0;
+    }
+
+    .shared-steps {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .shared-hero {
+        padding: 60px 0;
+    }
+
+    .shared-hero-text h1 {
+        font-size: 38px;
+    }
+
+    .shared-hero-actions {
+        flex-direction: column;
+    }
+
+    .shared-hero-actions a {
+        width: 100%;
+    }
+
+    .shared-hero-card {
+        padding: 25px;
+    }
+
+    .shared-form {
+        padding: 22px 18px;
+    }
+
+    .shared-form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .shared-submit-button {
+        width: 100%;
+    }
+
+    .shared-results-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .shared-info,
+    .shared-search-section,
+    .shared-publish-section {
+        padding: 60px 0;
+    }
+
+}
+
+
+/* =========================================
+   VIAGGI CONDIVISI - RISULTATI
+========================================= */
+
+.shared-trip-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+    margin-top: 28px;
+}
+
+.shared-trip-card {
+    background: #FFFFFF;
+    border: 1px solid #E5ECEF;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(0, 63, 80, 0.07);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.shared-trip-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 63, 80, 0.12);
+}
+
+.shared-trip-card-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.shared-trip-card-heading h3 {
+    color: #003F50;
+    font-size: 19px;
+    margin: 0;
+}
+
+.shared-trip-transport {
+    background: #E8F5F5;
+    color: #005F73;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.shared-trip-details {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    color: #52636A;
+    font-size: 14px;
+}
+
+.shared-trip-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid #E8EEF0;
+    margin-top: 22px;
+    padding-top: 18px;
+}
+
+.shared-trip-card-footer strong {
+    color: #0A9396;
+    font-size: 17px;
+}
+
+.shared-trip-card-footer span {
+    color: #829197;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .shared-trip-card {
+        padding: 19px;
+    }
+
+    .shared-trip-card-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+
+/* ================================
+   PULSANTE ELIMINA ANNUNCIO
+================================ */
+
+.shared-delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 18px;
+
+    background: #fff1f0;
+    color: #c0392b;
+
+    border: 1px solid #f5c6c2;
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+/* Effetto quando passi sopra il pulsante */
+.shared-delete-button:hover {
+    background: #c0392b;
+    color: #ffffff;
+
+    border-color: #c0392b;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 12px rgba(192, 57, 43, 0.18);
+}
+
+/* Quando premi il pulsante */
+.shared-delete-button:active {
+    transform: scale(0.97);
+    box-shadow: none;
+}
+
+/* Quando il pulsante è disabilitato */
+.shared-delete-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* =========================================
+   TRIPFLOW - DESIGN REFRESH FINALE
+   Tema globale coerente per tutte le pagine
+   ========================================= */
+
+:root {
+    --tf-navy: #153B44;
+    --tf-teal: #087F8C;
+    --tf-teal-dark: #05636D;
+    --tf-mint: #DFF3F1;
+    --tf-sand: #FFF3DA;
+    --tf-orange: #F2A51A;
+    --tf-surface: #FFFFFF;
+    --tf-page: #F5F8F8;
+    --tf-text: #20383E;
+    --tf-muted: #6C7F84;
+    --tf-border: #DEE8E8;
+    --tf-shadow: 0 18px 45px rgba(27, 78, 86, 0.10);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;
+    color: var(--tf-text) !important;
+    background:
+        radial-gradient(circle at 5% 0%, rgba(8, 127, 140, 0.045), transparent 22rem),
+        radial-gradient(circle at 95% 20%, rgba(242, 165, 26, 0.045), transparent 18rem),
+        var(--tf-page) !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+.header {
+    background: rgba(255, 255, 255, 0.88) !important;
+    border-bottom: 1px solid rgba(21, 59, 68, 0.08) !important;
+    box-shadow: 0 8px 30px rgba(22, 70, 78, 0.045) !important;
+}
+
+.navbar {
+    min-height: 76px !important;
+}
+
+.logo {
+    font-family: inherit;
+    letter-spacing: -0.8px !important;
+}
+
+.logo img {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 6px 16px rgba(21, 59, 68, 0.12);
+}
+
+.nav-links a {
+    position: relative;
+    color: #5E7479 !important;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: -8px;
+    height: 2px;
+    border-radius: 99px;
+    background: var(--tf-teal);
+    transition: right 0.25s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    right: 0;
+}
+
+.nav-button,
+.btn-primary,
+.button-primary,
+.shared-button,
+.shared-submit-button {
+    border: 0 !important;
+    border-radius: 11px !important;
+    box-shadow: 0 9px 22px rgba(21, 59, 68, 0.14);
+}
+
+.nav-button:hover,
+.btn-primary:hover,
+.button-primary:hover,
+.shared-button:hover,
+.shared-submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(21, 59, 68, 0.18);
+}
+
+.section {
+    position: relative;
+}
+
+.section-heading h1,
+.section-heading h2,
+.budget-section-heading h2,
+.trip-form-heading h2,
+.itinerary-sidebar h2,
+.itinerary-create-card h2,
+.train-heading h2 {
+    color: var(--tf-navy) !important;
+    letter-spacing: -1.25px;
+}
+
+.section-heading p,
+.trip-form-heading p,
+.itinerary-sidebar > p,
+.budget-create-card > p,
+.shared-info p {
+    color: var(--tf-muted) !important;
+}
+
+.section-label,
+.shared-label {
+    color: var(--tf-teal) !important;
+}
+
+.feature-card,
+.step-card,
+.transport-card,
+.budget-card,
+.budget-create-card,
+.budget-progress-card,
+.itinerary-create-card,
+.itinerary-sidebar,
+.itinerary-map-container,
+.train-search-card,
+.train-map-card,
+.train-info-card,
+.shared-search-card,
+.shared-publish-card,
+.shared-trip-card,
+.trip-form,
+.destination-form-container,
+.destinations-list-container,
+.trip-modal-content,
+.trips-list {
+    border: 1px solid var(--tf-border) !important;
+    border-radius: 18px !important;
+    background: var(--tf-surface) !important;
+    box-shadow: 0 12px 35px rgba(27, 78, 86, 0.075) !important;
+}
+
+.feature-card,
+.step-card,
+.transport-card,
+.shared-trip-card,
+.budget-card,
+.itinerary-create-card {
+    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.feature-card:hover,
+.step-card:hover,
+.transport-card:hover,
+.shared-trip-card:hover,
+.budget-card:hover,
+.itinerary-create-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(8, 127, 140, 0.38) !important;
+    box-shadow: var(--tf-shadow) !important;
+}
+
+.feature-icon,
+.transport-icon,
+.shared-step-icon,
+.budget-card-icon,
+.itinerary-empty-icon,
+.shared-card-icon,
+.train-map-icon {
+    border: 1px solid rgba(8, 127, 140, 0.08);
+    border-radius: 14px;
+    background: var(--tf-mint) !important;
+    box-shadow: 0 8px 18px rgba(8, 127, 140, 0.07);
+}
+
+.step-number {
+    color: var(--tf-teal) !important;
+    background: var(--tf-mint);
+    border: 1px solid rgba(8, 127, 140, 0.10);
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-height: 48px;
+    border: 1px solid #D5E1E2 !important;
+    border-radius: 10px !important;
+    background: #FBFDFD !important;
+    color: var(--tf-text) !important;
+    font-family: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #98A8AA;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--tf-teal) !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 0 0 4px rgba(8, 127, 140, 0.10) !important;
+}
+
+.form-group label,
+.itinerary-search label,
+.train-input-group label,
+.shared-search-form label,
+.shared-publish-form label,
+.budget-form-grid label {
+    color: #435B60;
+    font-weight: 750;
+}
+
+.budget-progress-card {
+    overflow: hidden;
+}
+
+.budget-progress-bar {
+    height: 10px;
+    border-radius: 99px;
+    background: #E7EEEE;
+    overflow: hidden;
+}
+
+.budget-progress-fill {
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--tf-teal), #33B3A7);
+}
+
+.budget-card-icon {
+    width: 48px;
+    height: 48px;
+}
+
+.trips-list,
+.expenses-list,
+.itinerary-list {
+    display: grid;
+    gap: 18px;
+}
+
+.trip-card,
+.expense-item,
+.destination-item,
+.itinerary-item,
+.hotel-card,
+.shared-trip-card {
+    border: 1px solid var(--tf-border);
+    border-radius: 15px;
+    background: #FFFFFF;
+    box-shadow: 0 8px 24px rgba(27, 78, 86, 0.06);
+}
+
+.trip-card,
+.hotel-card,
+.destination-item,
+.itinerary-item,
+.expense-item {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.trip-card:hover,
+.hotel-card:hover,
+.destination-item:hover,
+.itinerary-item:hover,
+.expense-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 30px rgba(27, 78, 86, 0.10);
+}
+
+.trips-empty,
+.budget-empty,
+.itinerary-empty {
+    border: 1px dashed #C9DADB;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.72);
+}
+
+.itinerary-planner {
+    gap: 24px;
+}
+
+.itinerary-sidebar,
+.itinerary-map-container {
+    overflow: hidden;
+}
+
+.itinerary-sidebar {
+    background: linear-gradient(180deg, #FFFFFF, #F8FBFB) !important;
+}
+
+.search-result-item,
+.itinerary-stop {
+    border: 1px solid #E1EAEA;
+    border-radius: 12px;
+    background: #FFFFFF;
+}
+
+.shared-hero,
+.cta-section {
+    background:
+        radial-gradient(circle at 80% 20%, rgba(51, 179, 167, 0.22), transparent 18rem),
+        linear-gradient(125deg, #153B44 0%, #087F8C 100%) !important;
+}
+
+.shared-hero-card,
+.cta-card {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.10) !important;
+    backdrop-filter: blur(14px);
+}
+
+.shared-hero-text h1,
+.shared-hero-card h2,
+.cta-section h2 {
+    color: #FFFFFF !important;
+}
+
+.shared-hero-text p,
+.shared-hero-card p,
+.cta-section p {
+    color: rgba(255, 255, 255, 0.78) !important;
+}
+
+.shared-search-card,
+.shared-publish-card {
+    padding: 28px;
+}
+
+.transport-page,
+.train-page,
+.create-itinerary-page,
+.itineraries-page,
+.budget-page {
+    background: transparent;
+}
+
+.footer {
+    border-top: 1px solid rgba(21, 59, 68, 0.08);
+    background: #FFFFFF !important;
+}
+
+.footer-logo {
+    color: var(--tf-navy) !important;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(242, 165, 26, 0.45);
+    outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+    .navbar {
+        min-height: 70px !important;
+    }
+
+    .nav-links {
+        gap: 20px !important;
+    }
+
+    .feature-card,
+    .step-card,
+    .transport-card {
+        border-radius: 16px !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        min-height: 64px !important;
+    }
+
+    .logo img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 16px !important;
+        overflow-x: auto;
+        padding: 8px 0 12px;
+    }
+
+    .nav-links a {
+        white-space: nowrap;
+    }
+
+    .section {
+        padding: 68px 0 !important;
+    }
+
+    .feature-card,
+    .step-card,
+    .transport-card,
+    .budget-card,
+    .budget-create-card,
+    .budget-progress-card,
+    .itinerary-create-card,
+    .itinerary-sidebar,
+    .itinerary-map-container,
+    .shared-search-card,
+    .shared-publish-card,
+    .trip-form,
+    .destination-form-container,
+    .destinations-list-container,
+    .trip-modal-content {
+        border-radius: 14px !important;
+    }
+
+    .section-heading h1,
+    .section-heading h2,
+    .trip-form-heading h2 {
+        letter-spacing: -0.8px;
+    }
+
+    .shared-hero {
+        padding: 72px 0 !important;
+    }
+
+    .itinerary-planner {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Focus da tastiera */
+.shared-delete-button:focus-visible {
+    outline: 3px solid rgba(192, 57, 43, 0.3);
+    outline-offset: 3px;
+}
+
+/* Sistemazione del footer degli annunci */
+.shared-trip-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Adattamento smartphone */
+@media (max-width: 600px) {
+    .shared-trip-card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .shared-delete-button {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   TRIPFLOW — SIGNATURE TRAVEL EXPERIENCE
+   ========================================= */
+
+:root {
+    --tf-ink: #132F35;
+    --tf-deep: #123F45;
+    --tf-sea: #087F82;
+    --tf-coral: #F1A45B;
+    --tf-paper: #F7F7F3;
+    --tf-line: #E5E9E5;
+    --tf-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+body {
+    background: var(--tf-paper) !important;
+    color: var(--tf-ink) !important;
+    font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;
+}
+
+::selection {
+    color: #fff;
+    background: var(--tf-sea);
+}
+
+.container {
+    width: min(1200px, calc(100% - 56px));
+}
+
+.header {
+    background: rgba(250, 250, 247, 0.92) !important;
+    border-bottom: 1px solid rgba(19, 47, 53, 0.08) !important;
+    box-shadow: 0 5px 25px rgba(19, 47, 53, 0.035) !important;
+    backdrop-filter: blur(18px);
+}
+
+.navbar {
+    min-height: 78px !important;
+}
+
+.logo {
+    color: var(--tf-ink) !important;
+    font-size: 24px !important;
+    font-weight: 800 !important;
+    letter-spacing: -1.1px !important;
+}
+
+.logo img {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    object-fit: cover;
+    box-shadow: 0 5px 14px rgba(19, 47, 53, 0.12);
+}
+
+.nav-links a {
+    color: #56696A !important;
+    font-size: 13px !important;
+    font-weight: 650 !important;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--tf-sea) !important;
+}
+
+.nav-links a::after {
+    background: var(--tf-coral) !important;
+}
+
+.nav-button,
+.button-primary,
+.btn-primary,
+.shared-button,
+.shared-submit-button,
+.trip-submit {
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: var(--tf-deep) !important;
+    color: #fff !important;
+    box-shadow: 0 7px 16px rgba(18, 63, 69, 0.16) !important;
+    transition: transform 0.25s var(--tf-ease), box-shadow 0.25s var(--tf-ease), background 0.25s ease !important;
+}
+
+.button-primary,
+.trip-submit {
+    background: var(--tf-coral) !important;
+    color: #242F2D !important;
+}
+
+.nav-button:hover,
+.button-primary:hover,
+.btn-primary:hover,
+.shared-button:hover,
+.shared-submit-button:hover,
+.trip-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 25px rgba(18, 63, 69, 0.22) !important;
+}
+
+/* Editorial photo-led homepage */
+body:has(.hero-visual) .hero {
+    min-height: 660px;
+    display: flex;
+    align-items: center;
+    padding: 100px 0 110px !important;
+    background:
+        linear-gradient(90deg, rgba(10, 34, 37, 0.78) 0%, rgba(10, 34, 37, 0.60) 42%, rgba(10, 34, 37, 0.12) 100%),
+        linear-gradient(0deg, rgba(9, 28, 29, 0.22), transparent 55%),
+        url("../assets/image_sfondo.jpeg") center 48% / cover no-repeat !important;
+}
+
+body:has(.hero-visual) .hero::before {
+    width: 560px;
+    height: 560px;
+    top: auto;
+    right: -180px;
+    bottom: -340px;
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 0 55px rgba(255, 255, 255, 0.05), 0 0 0 110px rgba(255, 255, 255, 0.035);
+}
+
+body:has(.hero-visual) .hero-content {
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 0.8fr);
+    gap: clamp(40px, 7vw, 100px);
+}
+
+body:has(.hero-visual) .hero-text {
+    animation: tf-rise-in 0.8s var(--tf-ease) both;
+}
+
+body:has(.hero-visual) .hero-label {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(13, 43, 45, 0.30);
+    color: #F7E5C5 !important;
+    backdrop-filter: blur(10px);
+}
+
+body:has(.hero-visual) .hero h1 {
+    max-width: 680px;
+    font-size: clamp(48px, 6.4vw, 78px);
+    line-height: 1.01;
+    letter-spacing: -4px;
+    font-weight: 760;
+}
+
+body:has(.hero-visual) .hero h1 span {
+    color: #F3BD7A !important;
+}
+
+body:has(.hero-visual) .hero-text > p {
+    max-width: 470px;
+    color: rgba(255, 255, 255, 0.84) !important;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+body:has(.hero-visual) .button-primary {
+    min-height: 54px;
+    padding: 0 25px;
+    background: #F1A45B !important;
+    color: #233437 !important;
+}
+
+body:has(.hero-visual) .hero-actions .button-primary::after {
+    content: "↗";
+    margin-left: 7px;
+    font-size: 17px;
+    transition: transform 0.2s ease;
+}
+
+body:has(.hero-visual) .hero-actions .button-primary:hover::after {
+    transform: translate(3px, -2px);
+}
+
+body:has(.hero-visual) .hero-visual {
+    animation: tf-card-in 0.9s 0.12s var(--tf-ease) both;
+}
+
+body:has(.hero-visual) .travel-card {
+    max-width: 390px;
+    min-height: 300px;
+    padding: 29px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 18px;
+    background: rgba(250, 249, 242, 0.94) !important;
+    box-shadow: 0 30px 75px rgba(11, 33, 35, 0.30);
+    transform: rotate(1.5deg);
+    backdrop-filter: blur(18px);
+}
+
+body:has(.hero-visual) .travel-card:hover {
+    transform: rotate(0) translateY(-6px);
+}
+
+body:has(.hero-visual) .travel-card-top,
+body:has(.hero-visual) .travel-card-bottom {
+    color: #667678 !important;
+}
+
+body:has(.hero-visual) .travel-destination {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 175px;
+    padding: 20px;
+    margin: 48px 0 34px;
+    background: linear-gradient(135deg, #0E5F63, #168B85) !important;
+}
+
+body:has(.hero-visual) .destination-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 15px;
+    background: #DCEBE6 !important;
+    color: var(--tf-deep) !important;
+}
+
+body:has(.hero-visual) .travel-destination h2 {
+    color: var(--tf-ink) !important;
+    font-size: 20px;
+}
+
+body:has(.hero-visual) .travel-destination p {
+    color: rgba(255, 255, 255, 0.84) !important;
+}
+
+body:has(.hero-visual) .travel-destination h2 {
+    color: #FFFFFF !important;
+}
+
+body:has(.hero-visual) .destination-icon {
+    margin-bottom: 5px;
+    color: #FFFFFF !important;
+    background: rgba(255, 255, 255, 0.16) !important;
+}
+
+body:has(.hero-visual) .travel-route span {
+    background: var(--tf-sea);
+}
+
+body:has(.hero-visual) .travel-card-bottom {
+    border-color: #E2E7E1;
+}
+
+body:has(.hero-visual) .explore-link {
+    color: var(--tf-deep) !important;
+}
+
+/* Precise, quiet surfaces and better hierarchy */
+.section-heading {
+    max-width: 720px;
+}
+
+.section-heading h1,
+.section-heading h2,
+.trip-form-heading h2,
+.budget-section-heading h2 {
+    color: var(--tf-ink) !important;
+    font-weight: 730 !important;
+    letter-spacing: -1.5px !important;
+}
+
+.section-heading h2 span {
+    color: var(--tf-sea) !important;
+}
+
+.section-label {
+    color: var(--tf-sea) !important;
+    letter-spacing: 1.7px !important;
+}
+
+.features {
+    background: #FAFAF7 !important;
+}
+
+.how-it-works {
+    background: #F0F3EF !important;
+}
+
+.features-grid,
+.steps-grid {
+    gap: 20px !important;
+}
+
+.feature-card,
+.step-card,
+.transport-card,
+.budget-card,
+.budget-create-card,
+.budget-progress-card,
+.itinerary-create-card,
+.itinerary-sidebar,
+.itinerary-map-container,
+.train-search-card,
+.train-map-card,
+.train-info-card,
+.shared-search-card,
+.shared-publish-card,
+.shared-trip-card,
+.trip-form,
+.destination-form-container,
+.destinations-list-container,
+.trip-modal-content {
+    border: 1px solid var(--tf-line) !important;
+    border-radius: 13px !important;
+    background: #FFFEFA !important;
+    box-shadow: 0 9px 28px rgba(29, 53, 51, 0.055) !important;
+}
+
+.feature-card,
+.step-card,
+.transport-card,
+.budget-card,
+.shared-trip-card,
+.destination-item,
+.trip-card,
+.hotel-card {
+    transition: transform 0.35s var(--tf-ease), box-shadow 0.35s var(--tf-ease), border-color 0.35s ease !important;
+}
+
+.feature-card:hover,
+.step-card:hover,
+.transport-card:hover,
+.budget-card:hover,
+.shared-trip-card:hover,
+.destination-item:hover,
+.trip-card:hover,
+.hotel-card:hover {
+    transform: translateY(-6px) !important;
+    border-color: rgba(8, 127, 130, 0.3) !important;
+    box-shadow: 0 20px 40px rgba(29, 53, 51, 0.11) !important;
+}
+
+.feature-icon,
+.transport-icon,
+.shared-step-icon,
+.budget-card-icon,
+.shared-card-icon,
+.train-map-icon {
+    border-radius: 12px !important;
+    background: #E4EFEB !important;
+    box-shadow: none !important;
+}
+
+.step-number {
+    color: var(--tf-sea) !important;
+    background: #E4EFEB !important;
+    border-radius: 10px;
+}
+
+.cta-section {
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(120deg, rgba(12, 49, 53, 0.96), rgba(11, 88, 88, 0.94)),
+        url("../assets/Percorsi_sfondo.jpeg") center / cover !important;
+}
+
+.cta-section::before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    top: -250px;
+    right: -80px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    box-shadow: 0 0 0 45px rgba(255, 255, 255, 0.04), 0 0 0 90px rgba(255, 255, 255, 0.025);
+    pointer-events: none;
+}
+
+.trip-form {
+    position: relative;
+    max-width: 760px;
+    margin: 34px auto 0;
+    padding: clamp(24px, 5vw, 48px) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 28px 70px rgba(4, 25, 27, 0.24) !important;
+}
+
+.trip-form-heading {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.cta-section .trip-form-heading h2 {
+    color: #fff !important;
+}
+
+.cta-section .trip-form-heading p {
+    color: rgba(255, 255, 255, 0.76) !important;
+}
+
+.trip-section-title {
+    padding-top: 21px;
+    border-top: 1px solid var(--tf-line);
+    color: var(--tf-ink);
+}
+
+input,
+select,
+textarea {
+    border: 1px solid #DCE4E0 !important;
+    border-radius: 9px !important;
+    background: #FBFCF9 !important;
+    color: var(--tf-ink) !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--tf-sea) !important;
+    box-shadow: 0 0 0 4px rgba(8, 127, 130, 0.10) !important;
+}
+
+.footer {
+    background: #FAFAF7 !important;
+    border-top: 1px solid var(--tf-line);
+}
+
+.footer-copy {
+    color: #778582;
+}
+
+.shared-hero {
+    background:
+        linear-gradient(100deg, rgba(12, 49, 53, 0.96), rgba(11, 88, 88, 0.84)),
+        url("../assets/Percorsi_sfondo.jpeg") center 55% / cover !important;
+}
+
+.shared-label,
+.shared-info .section-label {
+    color: #F1BD7C !important;
+}
+
+@keyframes tf-rise-in {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes tf-card-in {
+    from { opacity: 0; transform: translateY(24px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 900px) {
+    body:has(.hero-visual) .hero {
+        min-height: auto;
+        padding: 90px 0 !important;
+        background-position: 58% center !important;
+    }
+
+    body:has(.hero-visual) .hero-content {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+
+    body:has(.hero-visual) .hero-text {
+        max-width: 680px;
+        text-align: left;
+    }
+
+    body:has(.hero-visual) .hero-visual {
+        min-height: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: calc(100% - 36px);
+    }
+
+    body:has(.hero-visual) .hero {
+        padding: 72px 0 78px !important;
+        background-position: 62% center !important;
+    }
+
+    body:has(.hero-visual) .hero h1 {
+        font-size: clamp(43px, 12vw, 58px);
+        letter-spacing: -2.6px;
+    }
+
+    body:has(.hero-visual) .hero-text > p {
+        font-size: 15px;
+    }
+
+    body:has(.hero-visual) .travel-card {
+        max-width: 100%;
+        min-height: 0;
+        padding: 24px;
+    }
+
+    body:has(.hero-visual) .travel-destination {
+        margin: 36px 0 26px;
+    }
+
+    .features-grid,
+    .steps-grid {
+        gap: 14px !important;
+    }
+
+    .trip-form {
+        padding: 24px 19px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -24,7 +24,7 @@ func main() {
 	fmt.Println("Avvio del server TripFlow...")
 
 	// Collega il frontend HTML, CSS e JavaScript.
-	http.Handle("/", http.FileServer(http.Dir("frontend")))
+	http.Handle("/", http.FileServer(http.Dir("../frontend")))
 
 	// API per controllare il funzionamento del backend.
 	http.HandleFunc("/api/health", healthHandler)
@@ -48,6 +48,9 @@ func main() {
 	// API per gestire le spese.
 	http.HandleFunc("/api/expenses", expensesHandler)
 	http.HandleFunc("/api/expenses/", expenseByIDHandler)
+
+	// API per pubblicare i viaggi condivisi.
+	http.HandleFunc("/api/shared-trips", sharedTripsHandler)
 
 	fmt.Println("TripFlow disponibile su http://localhost:8080")
 

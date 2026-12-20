@@ -6100,3 +6100,146 @@ body:has(.itineraries-page) .itinerary-create-card p {
     }
 
 }
+
+/* =========================================
+   PULSANTE CALCOLA PERCORSO - AUTO
+========================================= */
+
+#car-form .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: fit-content;
+    padding: 12px 22px;
+
+    background: linear-gradient(135deg, #005F73, #0A9396);
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 12px rgba(0, 95, 115, 0.16);
+
+    transition: all 0.3s ease;
+}
+
+#car-form .btn-primary:hover {
+    background: linear-gradient(135deg, #003F50, #005F73);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(0, 95, 115, 0.22);
+}
+
+#car-form .btn-primary:active {
+    transform: translateY(0);
+}
+
+#car-form .btn-primary:focus-visible {
+    outline: 3px solid #EE9B00;
+    outline-offset: 3px;
+}
+
+#car-form .btn-primary {
+    margin-top: 18px;
+}
+
+/* =========================================
+   PULSANTE RICERCA VOLO
+========================================= */
+
+#flight-form .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: auto;
+    max-width: 100%;
+
+    margin-top: 18px;
+    padding: 12px 22px;
+
+    background: linear-gradient(135deg, #005F73, #0A9396);
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 12px rgba(0, 95, 115, 0.16);
+
+    transition: all 0.3s ease;
+}
+
+#flight-form .btn-primary:hover {
+    background: linear-gradient(135deg, #003F50, #005F73);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(0, 95, 115, 0.22);
+}
+
+#flight-form .btn-primary:active {
+    transform: translateY(0);
+}
+
+#flight-form .btn-primary:focus-visible {
+    outline: 3px solid #EE9B00;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   PULSANTE RICERCA AUTOBUS
+========================================= */
+
+#bus-form .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: auto;
+    max-width: 100%;
+
+    margin-top: 18px;
+    padding: 12px 22px;
+
+    background: linear-gradient(135deg, #005F73, #0A9396);
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 12px rgba(0, 95, 115, 0.16);
+
+    transition: all 0.3s ease;
+}
+
+#bus-form .btn-primary:hover {
+    background: linear-gradient(135deg, #003F50, #005F73);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(0, 95, 115, 0.22);
+}
+
+#bus-form .btn-primary:active {
+    transform: translateY(0);
+}
+
+#bus-form .btn-primary:focus-visible {
+    outline: 3px solid #EE9B00;
+    outline-offset: 3px;
+}
+

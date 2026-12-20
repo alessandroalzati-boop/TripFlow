@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="TripFlow: trova compagni di viaggio, condividi tragitti e organizza spostamenti insieme.">
+
+    <title>TripFlow | Viaggi condivisi</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <nav class="navbar container">
+
+            <a href="index.html" class="logo">
+                <img src="./assets/Logo_TripFlow.jpg" alt="Logo TripFlow">
+                <span>TripFlow</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="trasporti.html">Trasporti</a></li>
+                <li><a href="#cerca">Cerca viaggio</a></li>
+                <li><a href="#pubblica">Pubblica viaggio</a></li>
+            </ul>
+
+            <a href="index.html" class="nav-button">Torna alla Home</a>
+
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+        <section class="shared-hero">
+
+            <div class="container shared-hero-content">
+
+                <div class="shared-hero-text">
+
+                    <span class="shared-label">
+                        VIAGGIARE È PIÙ BELLO INSIEME
+                    </span>
+
+                    <h1>
+                        Condividi il viaggio.
+                        <span>Dividi le spese.</span>
+                    </h1>
+
+                    <p>
+                        Trova persone che percorrono la tua stessa strada,
+                        condividi il tragitto e rendi ogni viaggio
+                        più conveniente.
+                    </p>
+
+                    <div class="shared-hero-actions">
+
+                        <a href="#cerca" class="shared-button">
+                            Cerca un viaggio →
+                        </a>
+
+                        <a href="#pubblica" class="shared-button-outline">
+                            Pubblica un viaggio
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="shared-hero-card">
+
+                    <div class="shared-card-icon">👥</div>
+
+                    <span>IL VIAGGIO È PIÙ BELLO IN COMPAGNIA</span>
+
+                    <h2>Una strada, tante possibilità.</h2>
+
+                    <p>
+                        Incontra nuovi compagni di viaggio
+                        e condividi le spese degli spostamenti.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- COME FUNZIONA -->
+        <section class="shared-info section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        SEMPLICE E CONVENIENTE
+                    </span>
+
+                    <h2>Come funziona?</h2>
+
+                    <p>
+                        Bastano pochi passaggi per trovare
+                        qualcuno con cui viaggiare.
+                    </p>
+
+                </div>
+
+                <div class="shared-steps">
+
+                    <article class="shared-step">
+
+                        <div class="shared-step-icon">🔎</div>
+
+                        <h3>Cerca un viaggio</h3>
+
+                        <p>
+                            Inserisci la partenza, la destinazione
+                            e la data che preferisci.
+                        </p>
+
+                    </article>
+
+                    <article class="shared-step">
+
+                        <div class="shared-step-icon">🚗</div>
+
+                        <h3>Scegli il tragitto</h3>
+
+                        <p>
+                            Consulta gli annunci e trova
+                            un viaggio adatto alle tue esigenze.
+                        </p>
+
+                    </article>
+
+                    <article class="shared-step">
+
+                        <div class="shared-step-icon">🤝</div>
+
+                        <h3>Condividi il viaggio</h3>
+
+                        <p>
+                            Contatta l'organizzatore e accordati
+                            per partire insieme.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CERCA VIAGGIO -->
+        <section class="shared-search-section section" id="cerca">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        TROVA IL TUO PROSSIMO VIAGGIO
+                    </span>
+
+                    <h2>Cerca un viaggio condiviso.</h2>
+
+                    <p>
+                        Scopri chi sta andando nella tua stessa direzione.
+                    </p>
+
+                </div>
+
+
+                <form class="shared-form" id="search-shared-form">
+
+                    <div class="shared-form-grid">
+
+                        <div class="form-group">
+
+                            <label for="search-origin">
+                                Partenza
+                            </label>
+
+                            <input
+                                type="text"
+                                id="search-origin"
+                                placeholder="Es. Torino"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="search-destination">
+                                Destinazione
+                            </label>
+
+                            <input
+                                type="text"
+                                id="search-destination"
+                                placeholder="Es. Milano"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="search-date">
+                                Data del viaggio
+                            </label>
+
+                            <input
+                                type="date"
+                                id="search-date"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" class="shared-submit-button">
+                        🔎 Cerca viaggi
+                    </button>
+
+                    <p id="search-message" class="shared-message"
+                        aria-live="polite"></p>
+
+                </form>
+
+
+                <!-- RISULTATI -->
+                <div class="shared-results" id="shared-results">
+
+                    <div class="shared-results-heading">
+
+                        <div>
+                            <span class="section-label">ANNUNCI</span>
+                            <h3>Viaggi disponibili</h3>
+                        </div>
+
+                        <span class="shared-results-count">
+                            In arrivo
+                        </span>
+
+                    </div>
+
+                    <div class="shared-empty">
+
+                        <div class="shared-empty-icon">🧳</div>
+
+                        <h3>Pronto a partire?</h3>
+
+                        <p>
+                            I viaggi pubblicati dagli utenti
+                            appariranno qui.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PUBBLICA VIAGGIO -->
+        <section class="shared-publish-section section" id="pubblica">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        HAI POSTI LIBERI?
+                    </span>
+
+                    <h2>Pubblica il tuo viaggio.</h2>
+
+                    <p>
+                        Condividi il tuo tragitto e trova
+                        persone con cui dividere le spese.
+                    </p>
+
+                </div>
+
+
+                <form class="shared-form" id="publish-shared-form">
+
+                    <h3 class="shared-form-title">
+                        🚗 Informazioni sul viaggio
+                    </h3>
+
+
+                    <div class="shared-form-grid">
+
+                        <div class="form-group">
+
+                            <label for="publish-origin">
+                                Luogo di partenza
+                            </label>
+
+                            <input
+                                type="text"
+                                id="publish-origin"
+                                placeholder="Es. Torino"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="publish-destination">
+                                Destinazione
+                            </label>
+
+                            <input
+                                type="text"
+                                id="publish-destination"
+                                placeholder="Es. Milano"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="publish-date">
+                                Data di partenza
+                            </label>
+
+                            <input
+                                type="date"
+                                id="publish-date"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="publish-time">
+                                Orario di partenza
+                            </label>
+
+                            <input
+                                type="time"
+                                id="publish-time"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="publish-transport">
+                                Mezzo di trasporto
+                            </label>
+
+                            <select id="publish-transport" required>
+
+                                <option value="">Seleziona un mezzo</option>
+                                <option value="Auto">🚗 Auto</option>
+                                <option value="Treno">🚆 Treno</option>
+                                <option value="Autobus">🚌 Autobus</option>
+                                <option value="Aereo">✈️ Aereo</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="publish-seats">
+                                Posti disponibili
+                            </label>
+
+                            <input
+                                type="number"
+                                id="publish-seats"
+                                min="1"
+                                max="20"
+                                placeholder="Es. 3"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="publish-cost">
+                                Costo indicativo per persona (€)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="publish-cost"
+                                min="0"
+                                step="0.01"
+                                placeholder="Es. 15"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="shared-publish-note">
+
+                        <span>🔒</span>
+
+                        <p>
+                            I tuoi recapiti non verranno mostrati
+                            pubblicamente. In seguito realizzeremo
+                            un sistema di contatto dedicato.
+                        </p>
+
+                    </div>
+
+
+                    <button type="submit" class="shared-submit-button">
+                        + Pubblica il viaggio
+                    </button>
+
+                    <p id="publish-message" class="shared-message"
+                        aria-live="polite"></p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- CTA FINALE -->
+        <section class="shared-final-cta">
+
+            <div class="container">
+
+                <span>IL PROSSIMO VIAGGIO TI ASPETTA</span>
+
+                <h2>La strada è più bella se condivisa.</h2>
+
+                <p>
+                    Trova nuovi compagni, condividi le spese
+                    e parti verso nuove avventure.
+                </p>
+
+                <a href="#cerca" class="shared-button">
+                    Trova il tuo viaggio →
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <a href="index.html" class="logo footer-logo">
+
+                <img src="./assets/Logo_TripFlow.jpg" alt="Logo TripFlow">
+
+                <span>TripFlow</span>
+
+            </a>
+
+            <p>
+                Organizza i tuoi viaggi.
+                Esplora il mondo.
+                Vivi nuove esperienze.
+            </p>
+
+            <span class="footer-copy">
+                © 2026 Copyright by TripFlow
+            </span>
+
+        </div>
+
+    </footer>
+
+
+</body>
+
+</html>

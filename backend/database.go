@@ -88,16 +88,29 @@ func initDatabase() {
     );
 
     -- Tabella delle spese dei viaggi.
-        CREATE TABLE IF NOT EXISTS expenses (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            trip_id INTEGER NOT NULL,
-            name TEXT NOT NULL,
-            category TEXT NOT NULL,
-            amount REAL NOT NULL,
-            date TEXT NOT NULL,
-            FOREIGN KEY (trip_id) REFERENCES trips(id)
+    CREATE TABLE IF NOT EXISTS expenses (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        trip_id INTEGER NOT NULL,
+        name TEXT NOT NULL,
+        category TEXT NOT NULL,
+        amount REAL NOT NULL,
+        date TEXT NOT NULL,
+        FOREIGN KEY (trip_id) REFERENCES trips(id)
             ON DELETE CASCADE
-        );
+    );
+
+    -- Tabella dei viaggi condivisi.
+    CREATE TABLE IF NOT EXISTS shared_trips (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        origin TEXT NOT NULL,
+        destination TEXT NOT NULL,
+        travel_date TEXT NOT NULL,
+        departure_time TEXT NOT NULL,
+        transport TEXT NOT NULL,
+        seats_available INTEGER NOT NULL,
+        cost_per_person REAL NOT NULL,
+        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
     `
 
 	_, err = db.Exec(query)

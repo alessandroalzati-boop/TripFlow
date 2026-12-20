@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="TripFlow: cerca percorsi e collegamenti ferroviari con Google Maps.">
+
+    <title>TripFlow | Viaggi in treno</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="./index.html" class="logo">
+                <img src="./assets/Logo_TripFlow.jpg" alt="Logo TripFlow">
+                <span>TripFlow</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="./index.html">Home</a>
+                <a href="./destinazioni.html">Destinazioni</a>
+                <a href="./hotel.html">Hotel e alloggi</a>
+                <a href="./itinerari.html">Itinerari</a>
+                <a href="./budget.html">Budget</a>
+                <a href="./trasporti.html" class="active">Trasporti</a>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <!-- CONTENUTO PRINCIPALE -->
+    <main>
+
+        <!-- BANNER -->
+        <section class="section-heading transport-intro">
+
+            <span class="section-label">
+                ORGANIZZA IL TUO VIAGGIO
+            </span>
+
+            <h1>Viaggia in treno</h1>
+
+            <p>
+                Cerca il tuo percorso ferroviario e consulta
+                le indicazioni direttamente su Google Maps.
+            </p>
+
+        </section>
+
+
+        <section class="train-page">
+
+            <div class="train-content">
+
+                <!-- INTRODUZIONE -->
+                <div class="train-heading">
+
+                    <span class="section-label">
+                        RICERCA COLLEGAMENTI
+                    </span>
+
+                    <h2>Dove vuoi andare?</h2>
+
+                    <p>
+                        Inserisci la partenza e la destinazione
+                        per visualizzare il percorso.
+                    </p>
+
+                </div>
+
+
+                <!-- FORM RICERCA -->
+                <div class="train-search-card">
+
+                    <form id="train-form">
+
+                        <div class="train-input-group">
+
+                            <label for="train-origin">
+                                Stazione di partenza
+                            </label>
+
+                            <input
+                                type="text"
+                                id="train-origin"
+                                placeholder="Es. Torino Porta Nuova"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="train-input-group">
+
+                            <label for="train-destination">
+                                Stazione di destinazione
+                            </label>
+
+                            <input
+                                type="text"
+                                id="train-destination"
+                                placeholder="Es. Milano Centrale"
+                                required
+                            >
+
+                        </div>
+
+
+                        <button type="submit" class="btn-primary">
+                            🔍 Cerca percorso
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- MAPPA -->
+                <div class="train-map-card">
+
+                    <div class="train-map-heading">
+
+                        <div>
+                            <h2>Google Maps</h2>
+
+                            <p>
+                                Visualizza il percorso del tuo viaggio.
+                            </p>
+                        </div>
+
+                        <span class="train-map-icon">🚆</span>
+
+                    </div>
+
+
+                    <iframe
+                        id="train-map"
+                        title="Mappa Google Maps dei collegamenti"
+                        src="https://maps.google.com/maps?q=Torino%20Porta%20Nuova&t=&z=12&output=embed"
+                        width="100%"
+                        height="500"
+                        style="border:0;"
+                        loading="lazy"
+                        allowfullscreen>
+                    </iframe>
+
+                </div>
+
+
+                <!-- MESSAGGIO -->
+                <p id="train-message" class="train-message" aria-live="polite">
+                        Inserisci le stazioni per cercare il tuo percorso.
+                </p>
+
+
+                <!-- INFORMAZIONI -->
+                <div class="train-info-card">
+
+                    <h3>Informazioni sul servizio</h3>
+
+                    <p>
+                        TripFlow utilizza Google Maps per visualizzare
+                        le località e i percorsi disponibili.
+                        La disponibilità degli itinerari con i mezzi
+                        pubblici dipende dalle informazioni fornite
+                        da Google Maps.
+                    </p>
+
+                    <p>
+                        Orari, prezzi e disponibilità dei biglietti
+                        devono essere verificati presso le compagnie
+                        ferroviarie.
+                    </p>
+
+                </div>
+
+
+                <!-- TORNA AI TRASPORTI -->
+                <div class="train-back">
+
+                    <a href="./trasporti.html" class="btn-primary">
+                        ← Torna ai trasporti
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>
+            © 2026 TripFlow - Organizza il tuo prossimo viaggio.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        const trainForm = document.getElementById("train-form");
+
+        const trainMap = document.getElementById("train-map");
+
+        const trainMessage = document.getElementById("train-message");
+
+
+        trainForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            // Recupera le stazioni inserite
+            const origin = document
+                .getElementById("train-origin")
+                .value.trim();
+
+            const destination = document
+                .getElementById("train-destination")
+                .value.trim();
+
+
+            // Controlla i campi
+            if (!origin || !destination) {
+
+                trainMessage.textContent =
+                    "Inserisci entrambe le stazioni.";
+
+                return;
+            }
+
+
+            // Crea la ricerca Google Maps
+            const route = `Da ${origin} a ${destination}`;
+
+            const mapUrl =
+                "https://maps.google.com/maps?q=" +
+                encodeURIComponent(route) +
+                "&t=&z=8&output=embed";
+
+
+            // Aggiorna la mappa
+            trainMap.src = mapUrl;
+
+
+            // Mostra il messaggio
+            trainMessage.textContent =
+                "Mappa aggiornata! Controlla le indicazioni disponibili su Google Maps.";
+
+        });
+
+    </script>
+
+</body>
+
+</html>

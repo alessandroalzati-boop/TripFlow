@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="it">
 
@@ -10,32 +11,31 @@
     <title>TripFlow | Trasporti</title>
 
     <link rel="stylesheet" href="./css/style.css">
+
 </head>
 
 <body>
 
     <!-- HEADER -->
-    
-<!-- HEADER -->
-<header class="header">
-    <nav class="navbar">
+    <header class="header">
+        <nav class="navbar">
 
-        <a href="index.html" class="logo">
-            <img src="./assets/Logo_TripFlow.jpg" alt="Logo TripFlow">
-            <span>TripFlow</span>
-        </a>
+            <a href="index.html" class="logo">
+                <img src="./assets/Logo_TripFlow.jpg" alt="Logo TripFlow">
+                <span>TripFlow</span>
+            </a>
 
-        <div class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="destinazioni.html">Destinazioni</a>
-            <a href="hotel.html">Hotel e alloggi</a>
-            <a href="itinerari.html">Itinerari</a>
-            <a href="budget.html">Budget</a>
-            <a href="trasporti.html" class="active">Trasporti</a>
-        </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="destinazioni.html">Destinazioni</a>
+                <a href="hotel.html">Hotel e alloggi</a>
+                <a href="itinerari.html">Itinerari</a>
+                <a href="budget.html">Budget</a>
+                <a href="trasporti.html" class="active">Trasporti</a>
+            </div>
 
-    </nav>
-</header>
+        </nav>
+    </header>
 
 
     <!-- CONTENUTO PRINCIPALE -->
@@ -43,6 +43,7 @@
 
         <section class="section transport-page">
 
+            <!-- BANNER -->
             <div class="section-heading transport-intro">
 
                 <span class="section-label">
@@ -52,50 +53,97 @@
                 <h1>Trasporti</h1>
 
                 <p>
-                    Organizza i trasporti dei tuoi viaggi,
-                    gestisci i tuoi spostamenti e tieni sotto controllo i costi.
+                    Trova i percorsi migliori per i tuoi viaggi
+                    e organizza i tuoi spostamenti.
                 </p>
 
             </div>
 
-            <!-- CONTENUTO -->
+
             <div class="transport-content">
 
+                <!-- SCELTA DEL MEZZO -->
                 <div class="transport-heading">
-                    <h2>I tuoi trasporti</h2>
+
+                    <h2>Scegli il tuo mezzo di trasporto</h2>
 
                     <p>
-                        Gestisci tutti gli spostamenti dei tuoi viaggi
-                        in un unico posto.
+                        Seleziona un mezzo per accedere
+                        alla relativa sezione.
                     </p>
+
                 </div>
 
-                <!-- CATEGORIE -->
+
+                <!-- CARD TRASPORTI -->
                 <div class="transport-grid">
 
-                    <article class="transport-card">
+                    <!-- TRENO -->
+                    <a href="./treno.html" class="transport-card">
+
                         <div class="transport-icon">🚆</div>
+
                         <h3>Treno</h3>
-                        <p>Gestisci biglietti, stazioni e orari dei tuoi treni.</p>
-                    </article>
 
-                    <article class="transport-card">
+                        <p>
+                            Esplora i collegamenti ferroviari
+                            e organizza i tuoi viaggi.
+                        </p>
+
+                        <span>Visualizza mappa →</span>
+
+                    </a>
+
+
+                    <!-- AEREO -->
+                    <a href="./aereo.html" class="transport-card">
+
                         <div class="transport-icon">✈️</div>
+
                         <h3>Aereo</h3>
-                        <p>Organizza voli, aeroporti e informazioni sulle prenotazioni.</p>
-                    </article>
 
-                    <article class="transport-card">
+                        <p>
+                            Cerca aeroporti e organizza
+                            i tuoi viaggi in aereo.
+                        </p>
+
+                        <span>Visualizza mappa →</span>
+
+                    </a>
+
+
+                    <!-- AUTOBUS -->
+                    <a href="./autobus.html" class="transport-card">
+
                         <div class="transport-icon">🚌</div>
-                        <h3>Autobus</h3>
-                        <p>Gestisci fermate, compagnie e orari degli autobus.</p>
-                    </article>
 
-                    <article class="transport-card">
+                        <h3>Autobus</h3>
+
+                        <p>
+                            Esplora i collegamenti
+                            e i percorsi in autobus.
+                        </p>
+
+                        <span>Visualizza mappa →</span>
+
+                    </a>
+
+
+                    <!-- AUTO -->
+                    <a href="./auto.html" class="transport-card">
+
                         <div class="transport-icon">🚗</div>
+
                         <h3>Auto</h3>
-                        <p>Organizza noleggi, ritiri e riconsegne delle auto.</p>
-                    </article>
+
+                        <p>
+                            Trova i percorsi stradali
+                            per raggiungere la tua destinazione.
+                        </p>
+
+                        <span>Visualizza mappa →</span>
+
+                    </a>
 
                 </div>
 
@@ -105,9 +153,14 @@
 
     </main>
 
+
     <!-- FOOTER -->
     <footer class="footer">
-        <p>© 2026 TripFlow - Organizza il tuo prossimo viaggio.</p>
+
+        <p>
+            © 2026 TripFlow - Organizza il tuo prossimo viaggio.
+        </p>
+
     </footer>
 
 </body>

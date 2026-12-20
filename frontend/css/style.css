@@ -5620,3 +5620,483 @@ body:has(.itineraries-page) .itinerary-create-card p {
     gap: 25px;
     flex-wrap: nowrap;
 }
+
+
+/* =========================================
+   TRIPFLOW - PAGINA VIAGGI IN TRENO
+========================================= */
+
+.train-search-card,
+.train-map-card,
+.train-info {
+    background: #FFFFFF;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0, 63, 80, 0.08);
+    margin-bottom: 30px;
+}
+
+#train-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.train-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.train-input-group label {
+    color: #003F50;
+    font-weight: 600;
+}
+
+.train-input-group input {
+    padding: 15px;
+    border: 1px solid #DCE3E5;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    transition: border 0.3s;
+}
+
+.train-input-group input:focus {
+    border-color: #0A9396;
+}
+
+#train-form .btn-primary {
+    grid-column: 1 / -1;
+    justify-self: start;
+    cursor: pointer;
+}
+
+.train-map-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.train-map-heading h2 {
+    color: #003F50;
+    margin-bottom: 8px;
+}
+
+.train-map-heading p {
+    color: #6C757D;
+}
+
+.train-map-icon {
+    font-size: 35px;
+}
+
+.train-map-card iframe {
+    width: 100%;
+    border-radius: 12px;
+}
+
+.train-info h3 {
+    color: #003F50;
+    margin-bottom: 12px;
+}
+
+.train-info p {
+    color: #64748B;
+    line-height: 1.7;
+}
+
+.train-back {
+    text-align: center;
+    margin-top: 40px;
+}
+
+@media (max-width: 700px) {
+
+    #train-form {
+        grid-template-columns: 1fr;
+    }
+
+    .train-search-card,
+    .train-map-card,
+    .train-info {
+        padding: 20px;
+    }
+
+    .train-map-heading {
+        align-items: flex-start;
+    }
+
+    .train-map-card iframe {
+        height: 350px;
+    }
+
+}
+
+
+/* =========================================
+   TRIPFLOW - DESIGN PREMIUM PAGINA TRENO
+========================================= */
+
+/* SFONDO GENERALE */
+
+.train-page {
+    background: linear-gradient(180deg, #F2F8F9 0%, #FFFFFF 100%);
+    padding: 75px 5% 90px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.train-content {
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+
+/* INTRODUZIONE */
+
+.train-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+.train-heading .section-label {
+    display: inline-block;
+    color: #0A9396;
+    background: rgba(10, 147, 150, 0.10);
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.train-heading h2 {
+    color: #003F50;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 800;
+    margin: 18px 0 12px;
+    letter-spacing: -1px;
+}
+
+.train-heading p {
+    color: #64748B;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* CARD RICERCA */
+
+.train-search-card {
+    position: relative;
+    background: #FFFFFF;
+    padding: 38px;
+    border-radius: 22px;
+    border: 1px solid #E5EFF1;
+    box-shadow: 0 12px 35px rgba(0, 63, 80, 0.08);
+    margin-bottom: 35px;
+    overflow: hidden;
+}
+
+.train-search-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #005F73, #0A9396, #94D2BD);
+}
+
+
+/* FORM */
+
+#train-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.train-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.train-input-group label {
+    color: #003F50;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.train-input-group input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 17px 18px;
+    border: 1px solid #DCE7E9;
+    border-radius: 12px;
+    background: #F8FBFC;
+    color: #003F50;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.train-input-group input::placeholder {
+    color: #94A3B8;
+}
+
+.train-input-group input:hover {
+    border-color: #9CCDCF;
+}
+
+.train-input-group input:focus {
+    background: #FFFFFF;
+    border-color: #0A9396;
+    box-shadow: 0 0 0 4px rgba(10, 147, 150, 0.12);
+}
+
+
+/* PULSANTE RICERCA */
+
+#train-form .btn-primary {
+    grid-column: 1 / -1;
+    justify-self: start;
+    min-width: 190px;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #005F73, #0A9396);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 7px 18px rgba(0, 95, 115, 0.20);
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+#train-form .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 11px 24px rgba(0, 95, 115, 0.28);
+}
+
+
+/* CARD MAPPA */
+
+.train-map-card {
+    background: #FFFFFF;
+    padding: 30px;
+    border-radius: 22px;
+    border: 1px solid #E5EFF1;
+    box-shadow: 0 12px 35px rgba(0, 63, 80, 0.08);
+    margin-bottom: 25px;
+}
+
+.train-map-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.train-map-heading h2 {
+    color: #003F50;
+    font-size: 24px;
+    font-weight: 800;
+    margin: 0 0 8px;
+}
+
+.train-map-heading p {
+    color: #64748B;
+    font-size: 14px;
+    margin: 0;
+}
+
+.train-map-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #E5F4F3;
+    border-radius: 16px;
+    font-size: 29px;
+    flex-shrink: 0;
+}
+
+.train-map-card iframe {
+    display: block;
+    width: 100%;
+    height: 500px;
+    border: none;
+    border-radius: 15px;
+    background: #EDF4F5;
+}
+
+
+/* MESSAGGIO DI RICERCA */
+
+.train-message {
+    background: #E8F5F5;
+    color: #005F73;
+    border-left: 4px solid #0A9396;
+    padding: 17px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 25px 0 35px;
+}
+
+
+/* CARD INFORMAZIONI */
+
+.train-info-card {
+    background: linear-gradient(135deg, #003F50, #005F73);
+    color: #FFFFFF;
+    padding: 32px;
+    border-radius: 20px;
+    box-shadow: 0 10px 28px rgba(0, 63, 80, 0.14);
+    margin-bottom: 35px;
+}
+
+.train-info-card h3 {
+    color: #FFFFFF;
+    font-size: 21px;
+    margin: 0 0 15px;
+}
+
+.train-info-card p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0 0 12px;
+}
+
+.train-info-card p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* PULSANTE INDIETRO */
+
+.train-back {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.train-back .btn-primary {
+    display: inline-block;
+    padding: 15px 27px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: #005F73;
+    border: 1px solid #DCE7E9;
+    text-decoration: none;
+    font-weight: 700;
+    box-shadow: 0 5px 18px rgba(0, 63, 80, 0.07);
+    transition: all 0.25s ease;
+}
+
+.train-back .btn-primary:hover {
+    background: #005F73;
+    color: #FFFFFF;
+    transform: translateY(-3px);
+}
+
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 800px) {
+
+    .train-page {
+        padding: 55px 4% 70px;
+    }
+
+    .train-search-card,
+    .train-map-card {
+        padding: 25px;
+    }
+
+    .train-map-card iframe {
+        height: 420px;
+    }
+
+}
+
+
+/* RESPONSIVE SMARTPHONE */
+
+@media (max-width: 600px) {
+
+    .train-page {
+        padding: 40px 18px 60px;
+    }
+
+    .train-heading {
+        margin-bottom: 28px;
+    }
+
+    .train-heading h2 {
+        font-size: 28px;
+    }
+
+    .train-search-card,
+    .train-map-card {
+        padding: 22px 18px;
+        border-radius: 17px;
+    }
+
+    #train-form {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    #train-form .btn-primary {
+        width: 100%;
+        justify-self: stretch;
+    }
+
+    .train-map-heading h2 {
+        font-size: 20px;
+    }
+
+    .train-map-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 24px;
+    }
+
+    .train-map-card iframe {
+        height: 350px;
+        border-radius: 11px;
+    }
+
+    .train-info-card {
+        padding: 25px 20px;
+    }
+
+}
+
+
+/* ACCESSIBILITÀ */
+
+#train-form button:focus-visible,
+.train-back a:focus-visible {
+    outline: 3px solid #EE9B00;
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .train-input-group input,
+    #train-form .btn-primary,
+    .train-back .btn-primary {
+        transition: none;
+    }
+
+}

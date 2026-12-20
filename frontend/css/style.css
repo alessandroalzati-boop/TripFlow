@@ -5378,3 +5378,245 @@ body:has(.itineraries-page) .itinerary-create-card p {
     max-width: 650px;
     margin: 15px auto 0;
 }
+
+
+/* =========================================
+   TRIPFLOW - SEZIONE TRASPORTI
+   ========================================= */
+
+/* BANNER */
+
+
+.transport-intro {
+    background:
+        linear-gradient(rgba(0, 63, 80, 0.65), rgba(0, 63, 80, 0.72)),
+        url("../assets/sfondo_budget.jpeg") center/cover no-repeat;
+
+    color: #FFFFFF;
+
+    width: 100%;
+    min-height: 420px;
+    padding: 110px 40px;
+
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+
+    box-sizing: border-box;
+    border-radius: 0;
+    margin: 0 0 50px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+}
+
+.transport-intro .section-label,
+.transport-intro h1,
+.transport-intro p {
+    color: #FFFFFF;
+}
+
+.transport-intro p {
+    max-width: 650px;
+    margin: 15px auto 0;
+}
+
+/* CONTENUTO */
+
+.transport-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.transport-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.transport-heading h2 {
+    color: #005F73;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.transport-heading p {
+    color: #64748B;
+}
+
+/* CARD TRASPORTI */
+
+.transport-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.transport-card {
+    background: #FFFFFF;
+    padding: 30px 22px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 63, 80, 0.08);
+    border: 1px solid #E8EFF1;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.transport-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0, 63, 80, 0.14);
+}
+
+.transport-icon {
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+.transport-card h3 {
+    color: #005F73;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.transport-card p {
+    color: #64748B;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .transport-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .transport-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .transport-intro {
+        padding: 65px 20px;
+    }
+
+    .transport-heading h2 {
+        font-size: 25px;
+    }
+}
+
+/* BANNER TRASPORTI A TUTTA LARGHEZZA */
+
+.transport-page {
+    padding: 100px 0;
+    width: 100%;
+}
+
+.transport-intro {
+    width: 100%;
+    min-height: 520px;
+    margin: 0 0 50px;
+    padding: 140px 40px;
+
+    position: relative;
+    left: auto;
+    transform: none;
+
+    border-radius: 0;
+    box-sizing: border-box;
+}
+
+
+/* CORREZIONE LARGHEZZA BANNER TRASPORTI */
+
+.transport-intro {
+    width: 100%;
+    max-width: none !important;
+    min-height: 420px;
+
+    margin: 0 0 50px;
+    padding: 110px 40px;
+
+    box-sizing: border-box;
+    border-radius: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+}
+
+/* FORZA ALTEZZA BANNER TRASPORTI */
+
+.section-heading.transport-intro {
+    min-height: 550px !important;
+    height: 550px !important;
+    padding: 120px 40px !important;
+
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    box-sizing: border-box;
+}
+
+/* BANNER TRASPORTI FINO ALL'HEADER */
+
+.transport-page {
+    padding-top: 0 !important;
+}
+
+.transport-intro {
+    margin-top: 0 !important;
+    min-height: 520px;
+    width: 100%;
+    max-width: none !important;
+}
+
+/* RIPRISTINO NAVBAR PAGINA TRASPORTI */
+
+.header {
+    width: 100%;
+    min-height: 80px;
+    height: auto;
+    position: relative;
+    z-index: 100;
+}
+
+.header .navbar {
+    width: 100%;
+    min-height: 80px;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    padding: 15px 5%;
+    box-sizing: border-box;
+}
+
+.header .logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.header .logo img {
+    max-height: 50px;
+    width: auto;
+    object-fit: contain;
+}
+
+.header .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: nowrap;
+}

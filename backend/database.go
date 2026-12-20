@@ -86,6 +86,18 @@ func initDatabase() {
         FOREIGN KEY (itinerary_id) REFERENCES itinerary_plans(id)
             ON DELETE CASCADE
     );
+
+    -- Tabella delle spese dei viaggi.
+        CREATE TABLE IF NOT EXISTS expenses (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            trip_id INTEGER NOT NULL,
+            name TEXT NOT NULL,
+            category TEXT NOT NULL,
+            amount REAL NOT NULL,
+            date TEXT NOT NULL,
+            FOREIGN KEY (trip_id) REFERENCES trips(id)
+            ON DELETE CASCADE
+        );
     `
 
 	_, err = db.Exec(query)

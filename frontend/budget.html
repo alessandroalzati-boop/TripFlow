@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="TripFlow: gestisci il budget dei tuoi viaggi e tieni sotto controllo tutte le spese.">
+
+    <title>Gestione budget | TripFlow</title>
+
+    <!-- CSS principale -->
+    <link rel="stylesheet" href="./css/style.css">
+
+    <!-- JavaScript -->
+    <script src="./js/budget.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <nav class="navbar container">
+
+            <a href="index.html#home" class="logo">
+                <img src="./assets/Logo_TripFlow.jpg" alt="Logo TripFlow">
+                <span>TripFlow</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destinazioni.html">Destinazioni</a></li>
+                <li><a href="hotel.html">Hotel e alloggi</a></li>
+                <li><a href="itinerari.html">Itinerari</a></li>
+            </ul>
+
+            <a href="destinazioni.html" class="nav-button">
+                I miei viaggi
+            </a>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="section budget-page">
+
+            <div class="container">
+
+                <!-- INTRODUZIONE -->
+                <div class="section-heading budget-intro">
+
+                    <span class="section-label">
+                        ORGANIZZA LE TUE SPESE
+                    </span>
+
+                    <h1>Gestione budget</h1>
+
+                    <p>
+                        Tieni sotto controllo le spese dei tuoi viaggi,
+                        organizza il budget e scopri quanto puoi ancora spendere.
+                    </p>
+
+                </div>
+
+                <!-- SELEZIONE VIAGGIO -->
+                <div class="budget-create-card">
+
+                    <h2>Seleziona il tuo viaggio</h2>
+
+                    <p>
+                        Scegli il viaggio di cui vuoi gestire
+                        il budget e le relative spese.
+                    </p>
+
+                    <select id="budget-trip" required>
+                        <option value="">Seleziona un viaggio...</option>
+                    </select>
+
+                    <p id="budget-trip-message" class="budget-message"
+                        aria-live="polite"></p>
+
+                </div>
+
+                <!-- RIEPILOGO BUDGET -->
+                <div class="budget-summary">
+
+                    <div class="budget-card">
+
+                        <div class="budget-card-icon">💰</div>
+
+                        <span>Budget totale</span>
+
+                        <h2 id="budget-total">0,00 €</h2>
+
+                        <p>Disponibilità iniziale</p>
+
+                    </div>
+
+                    <div class="budget-card">
+
+                        <div class="budget-card-icon">💳</div>
+
+                        <span>Spese effettuate</span>
+
+                        <h2 id="budget-spent">0,00 €</h2>
+
+                        <p>Totale delle spese registrate</p>
+
+                    </div>
+
+                    <div class="budget-card">
+
+                        <div class="budget-card-icon">📈</div>
+
+                        <span>Budget rimanente</span>
+
+                        <h2 id="budget-remaining">0,00 €</h2>
+
+                        <p>Disponibilità residua</p>
+
+                    </div>
+
+                    <div class="budget-card">
+
+                        <div class="budget-card-icon">📊</div>
+
+                        <span>Budget utilizzato</span>
+
+                        <h2 id="budget-percentage">0%</h2>
+
+                        <p>Percentuale delle spese</p>
+
+                    </div>
+
+                </div>
+
+                <!-- PROGRESSO BUDGET -->
+                <div class="budget-progress-card">
+
+                    <div class="budget-section-heading">
+
+                        <div>
+                            <h2>Riepilogo del budget</h2>
+
+                            <p>
+                                Controlla quanto budget hai già utilizzato.
+                            </p>
+                        </div>
+
+                        <span id="budget-progress-text">0%</span>
+
+                    </div>
+
+                    <div class="budget-progress-bar">
+
+                        <div id="budget-progress" class="budget-progress-fill"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- AGGIUNTA SPESE -->
+                <div class="budget-create-card">
+
+                    <h2>Aggiungi una nuova spesa</h2>
+
+                    <p>
+                        Registra le spese del tuo viaggio
+                        per tenere aggiornato il budget.
+                    </p>
+
+                    <form id="expense-form">
+
+                        <div class="budget-form-grid">
+
+                            <div class="form-group">
+                                <label for="expense-name">Descrizione</label>
+
+                                <input
+                                    type="text"
+                                    id="expense-name"
+                                    placeholder="Es. Prenotazione hotel"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="expense-category">Categoria</label>
+
+                                <select id="expense-category" required>
+
+                                    <option value="">Seleziona categoria</option>
+                                    <option value="Hotel">🏨 Hotel e alloggi</option>
+                                    <option value="Trasporti">🚆 Trasporti</option>
+                                    <option value="Cibo">🍕 Cibo e ristoranti</option>
+                                    <option value="Attività">🎟️ Attività</option>
+                                    <option value="Shopping">🛍️ Shopping</option>
+                                    <option value="Altro">📦 Altro</option>
+
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="expense-amount">Importo (€)</label>
+
+                                <input
+                                    type="number"
+                                    id="expense-amount"
+                                    placeholder="Es. 50"
+                                    min="0.01"
+                                    step="0.01"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="expense-date">Data della spesa</label>
+
+                                <input
+                                    type="date"
+                                    id="expense-date"
+                                    required>
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="btn-primary">
+                            + Aggiungi spesa
+                        </button>
+
+                        <p id="expense-message" class="budget-message"
+                            aria-live="polite"></p>
+
+                    </form>
+
+                </div>
+
+                <!-- ELENCO SPESE -->
+                <div class="budget-expenses-card">
+
+                    <div class="budget-section-heading">
+
+                        <div>
+                            <h2>Le mie spese</h2>
+
+                            <p>
+                                Tutte le spese registrate per questo viaggio.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div id="expenses-list" class="expenses-list">
+
+                        <div class="budget-empty">
+
+                            <div class="budget-empty-icon">💸</div>
+
+                            <h3>Nessuna spesa registrata</h3>
+
+                            <p>
+                                Seleziona un viaggio e aggiungi
+                                la tua prima spesa.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <a href="index.html" class="logo footer-logo">
+                <img src="./assets/Logo_TripFlow.jpg" alt="Logo TripFlow">
+                <span>TripFlow</span>
+            </a>
+
+            <p>
+                Organizza i tuoi viaggi.
+                Esplora il mondo.
+                Vivi nuove esperienze.
+            </p>
+
+            <span class="footer-copy">
+                © 2026 Copyright by TripFlow
+            </span>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

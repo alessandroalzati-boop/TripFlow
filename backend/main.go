@@ -31,8 +31,6 @@ func main() {
 
 	// API per gestire tutti i viaggi.
 	http.HandleFunc("/api/trips", tripsHandler)
-
-	// API per gestire un singolo viaggio.
 	http.HandleFunc("/api/trips/", tripByIDHandler)
 
 	// API per gestire le destinazioni.
@@ -43,9 +41,13 @@ func main() {
 	http.HandleFunc("/api/itineraries", itinerariesHandler)
 	http.HandleFunc("/api/itineraries/", itineraryByIDHandler)
 
-	// API per gestire i percorsi creati sulla mappa.
+	// API per gestire i percorsi sulla mappa.
 	http.HandleFunc("/api/itinerary-plans", itineraryPlansHandler)
 	http.HandleFunc("/api/itinerary-plans/", itineraryPlanByIDHandler)
+
+	// API per gestire le spese.
+	http.HandleFunc("/api/expenses", expensesHandler)
+	http.HandleFunc("/api/expenses/", expenseByIDHandler)
 
 	fmt.Println("TripFlow disponibile su http://localhost:8080")
 
@@ -60,22 +62,18 @@ func main() {
 // Gestisce le richieste all'API /api/health.
 func healthHandler(w http.ResponseWriter, r *http.Request) {
 
-	// Accetta solamente richieste GET.
 	if r.Method != http.MethodGet {
 		http.Error(w, "Metodo non consentito", http.StatusMethodNotAllowed)
 		return
 	}
 
-	// Imposta il formato della risposta.
 	w.Header().Set("Content-Type", "application/json")
 
-	// Prepara la risposta JSON.
 	response := HealthResponse{
 		Status:  "ok",
 		Message: "Backend TripFlow funzionante!",
 	}
 
-	// Invia la risposta al client.
 	err := json.NewEncoder(w).Encode(response)
 
 	if err != nil {

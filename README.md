@@ -1,252 +1,148 @@
-# 🌍 TripFlow
+# TripFlow
 
-**TripFlow** is a digital platform designed to simplify and improve the way people plan and organize their trips. It provides a centralized environment for managing destinations, itineraries, accommodations, transportation and travel expenses.
+TripFlow è una web app in italiano per organizzare i dettagli di un viaggio in un unico posto: tappe, attività, alloggi, itinerari su mappa, spese e viaggi condivisi.
 
-The main goal of the project is to create an intuitive and modern application that allows users to organize every aspect of their journeys, from choosing a destination to managing their travel budget.
+Il progetto è in sviluppo e usa un backend Go, un frontend HTML/CSS/JavaScript senza framework e un database SQLite.
 
-TripFlow aims to bring together several useful travel-planning tools into a single platform, reducing the need to rely on multiple separate services when organizing a trip.
+## Funzionalità
 
- Website Language: Italian
----
+- **Viaggi:** crea e consulta viaggi con partenza, tappe intermedie, destinazione, date e budget.
+- **Destinazioni e alloggi:** salva luoghi e sistemazioni associati a un viaggio.
+- **Attività:** organizza le attività del viaggio per data e orario.
+- **Itinerari su mappa:** cerca luoghi, aggiungi tappe e visualizza il percorso con OpenStreetMap.
+- **Budget:** registra le spese e consulta il riepilogo del budget del viaggio.
+- **Viaggi condivisi:** cerca e pubblica annunci con partenza, destinazione, data, mezzo e costo per persona.
+- **Trasporti:** pagine dedicate a treno, aereo, autobus e auto.
+- **Interfaccia responsive:** layout utilizzabile da desktop, tablet e smartphone.
 
-## ✨ Main Features
+Le pagine dedicate ai trasporti costituiscono l'interfaccia di pianificazione: non sono collegate a sistemi di prenotazione o a fornitori di orari e tariffe in tempo reale.
 
-TripFlow is designed to provide a variety of features dedicated to travel planning and management.
+## Tecnologie
 
-### 🧭 Trip Management
-- Create and organize new trips.
-- Add destinations and relevant travel information.
-- Set departure and return dates.
-- View and manage planned trips.
-
-### 📍 Destinations and Places
-- Search and explore travel destinations.
-- Display locations on an interactive map.
-- Discover nearby attractions and points of interest.
-- Save interesting places within a trip.
-
-### 🏨 Accommodations
-- Add hotels and other accommodation options.
-- Store addresses, prices and useful information.
-- Organize accommodations associated with each trip.
-
-### 🗓️ Itinerary Planning
-- Create itineraries organized by day.
-- Add activities, attractions and places to visit.
-- Organize daily travel stops.
-- View and manage the daily travel schedule.
-
-### 💰 Budget Management
-- Set an overall travel budget.
-- Record travel expenses.
-- Categorize expenses.
-- Monitor the remaining available budget.
-- Organize expenses by individual traveler.
-
-### 🚆 Transportation and Routes
-- Explore different transportation options.
-- Compare car and train journeys.
-- Evaluate estimated travel times and costs.
-- Organize connections between stations, accommodations and destinations.
-
-### 👥 Shared Trips
-- Organize trips with other people.
-- Share trip information with other travelers.
-- Collaboratively manage itineraries and expenses.
-
----
-
-## 🛠️ Technologies
-
-TripFlow is being developed using modern web technologies and development tools.
-
-| Technology | Purpose |
+| Tecnologia | Utilizzo |
 |---|---|
-| **Go** | Backend development and REST API implementation |
-| **HTML5** | Web page structure |
-| **CSS3** | Styling and responsive layouts |
-| **JavaScript** | Frontend interactivity and functionality |
-| **SQLite** | Database management and data storage |
-| **Git & GitHub** | Version control and source code management |
+| Go | Server HTTP e API REST |
+| SQLite | Persistenza dei viaggi e dei relativi dati |
+| HTML, CSS e JavaScript | Interfaccia web e comportamento client |
+| Leaflet | Visualizzazione delle mappe |
+| OpenStreetMap e Nominatim | Piastrelle della mappa e ricerca geografica |
 
-### Project Architecture
+Il backend usa il driver SQLite `modernc.org/sqlite`. Il progetto frontend non richiede Node.js o un processo di build.
 
-TripFlow follows a client-server architecture.
+## Interfaccia
 
-The backend, developed in Go, handles application logic, data management and incoming requests through REST APIs.
+L'interfaccia è in italiano e usa un foglio di stile condiviso in `frontend/css/style.css`. Il design usa una palette ispirata ai paesaggi mediterranei, immagini locali, layout responsive e transizioni leggere; le animazioni rispettano l'impostazione di sistema per la riduzione del movimento.
 
-The frontend, built with HTML, CSS and JavaScript, provides the user interface through which users interact with the platform.
+## Requisiti
 
-SQLite is planned as the database solution for storing information related to users, trips and itineraries.
+- Go **1.27.5**, come dichiarato in `go.mod`.
+- Un browser moderno.
+- Connessione Internet per caricare le mappe e usare la ricerca geografica basata sui servizi OpenStreetMap.
 
-In the future, the same REST API will also be reusable by a mobile application developed with Flutter.
+## Avvio in locale
 
----
+Clona il repository e avvia il server dalla cartella `backend`:
 
-## 📁 Project Structure
-
-The repository is organized into separate directories for the backend, frontend and database:
-
-```text
-TripFlow/
-│
-├── backend/
-│   └── main.go
-│
-├── frontend/
-│   ├── css/
-│   │   └── style.css
-│   │
-│   ├── js/
-│   │
-│   ├── assets/
-│   │
-│   └── index.html
-│
-├── database/
-│
-├── go.mod
-│
-└── README.md
+```powershell
+git clone https://github.com/alessandroalzati-boop/TripFlow.git
+Set-Location TripFlow\backend
+go run .
 ```
 
-This structure separates the different application components, making the project easier to maintain, develop and expand.
-
----
-
-## 🎨 Design and User Interface
-
-TripFlow features a modern, clean and intuitive design inspired by travel and exploration.
-
-The official color palette includes:
-
-| Color | Hex Code | Usage |
-|---|---|---|
-| Ocean Blue | `#005F73` | Header, navigation and headings |
-| Turquoise | `#0A9396` | Icons, links and sections |
-| Sunset Orange | `#EE9B00` | Primary action buttons |
-| Warm White | `#F8F9FA` | Main background |
-| Charcoal Gray | `#212529` | Text and content |
-
-The interface is designed to be responsive, adapting to desktop computers, tablets and smartphones.
-
----
-
-## 🚀 Development Roadmap
-
-TripFlow is being developed progressively through several stages.
-
-The main development goals are:
-
-1. Build the main web interface.
-2. Develop the backend using Go.
-3. Implement REST APIs for frontend-backend communication.
-4. Integrate the SQLite database.
-5. Implement trip and itinerary management.
-6. Integrate maps and location information.
-7. Develop transportation comparison features.
-8. Add user accounts and shared trip functionality.
-9. Explore the development of a Flutter mobile application.
-
----
-
-## ▶️ Getting Started
-
-### Requirements
-
-To run the project locally, you need:
-
-- [Go](https://go.dev/dl/)
-- [Visual Studio Code](https://code.visualstudio.com/)
-- A modern web browser.
-
-### Clone the Repository
-
-```bash
-git clone https://github.com/alessandroalzati-boop/tripflow.git
-```
-
-### Navigate to the Project Directory
-
-```bash
-cd tripflow
-```
-
-### Start the Backend Server
-
-```bash
-go run ./backend
-```
-
-Once the server has started, the application will be available at:
+Il server stampa l'indirizzo locale all'avvio:
 
 ```text
 http://localhost:8080
 ```
 
----
+Apri l'indirizzo nel browser. Per arrestare il server, premi `Ctrl+C` nel terminale.
 
-## 📌 Project Status
+> **Importante:** esegui `go run .` da `backend`. Il server serve i file statici da `../frontend` e apre `tripflow.db` in base alla cartella di lavoro corrente.
 
-**TripFlow is currently under active development.**
+Al primo avvio, TripFlow crea le tabelle SQLite necessarie se non esistono. Il database locale si trova quindi in `backend/tripflow.db`; il file e i relativi file temporanei sono esclusi da Git.
 
-The initial development phase focuses on establishing the project structure and building the main web interface.
+## Pagine principali
 
-Additional features will be implemented progressively, integrating the frontend, backend and database.
+Le pagine sono file HTML autonomi dentro `frontend/`:
 
-The features described in this README represent the project's development goals and may not yet be available in the current version.
+| Pagina | Scopo |
+|---|---|
+| `index.html` | Home e creazione di un viaggio |
+| `destinazioni.html` | Elenco dei viaggi |
+| `viaggio.html` | Dettagli e organizzazione di un viaggio |
+| `hotel.html` | Alloggi |
+| `itinerari.html` | Elenco degli itinerari |
+| `crea-itinerario.html` | Creazione di un percorso su mappa |
+| `budget.html` | Riepilogo e gestione delle spese |
+| `trasporti.html` | Scelta del mezzo di trasporto |
+| `treno.html`, `aereo.html`, `autobus.html`, `auto.html` | Pagine dei singoli mezzi |
+| `viaggi-condivisi.html` | Ricerca e pubblicazione di viaggi condivisi |
 
----
+## API HTTP
 
-## 🛠️ Technologies
+Le API sono servite dallo stesso host della web app. Gli endpoint che ricevono o restituiscono dati usano JSON.
 
-TripFlow is being developed using modern web technologies and development tools.
-
-| Technology | Purpose | Official Documentation |
+| Metodo | Endpoint | Descrizione |
 |---|---|---|
-| **Go** | Backend development and REST API implementation | [Go Documentation](https://go.dev/doc/) |
-| **HTML5** | Web page structure | [MDN HTML](https://developer.mozilla.org/en-US/docs/Web/HTML) |
-| **CSS3** | Styling and responsive layouts | [MDN CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) |
-| **JavaScript** | Frontend interactivity and functionality | [MDN JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) |
-| **SQLite** | Database management and data storage | [SQLite Documentation](https://www.sqlite.org/docs.html) |
-| **Git & GitHub** | Version control and source code management | [Git Documentation](https://git-scm.com/doc) · [GitHub Documentation](https://docs.github.com/) |
+| `GET` | `/api/health` | Controllo dello stato del server |
+| `GET`, `POST` | `/api/trips` | Elenco e creazione dei viaggi |
+| `GET`, `DELETE` | `/api/trips/{id}` | Lettura ed eliminazione di un viaggio |
+| `GET`, `POST` | `/api/destinations?tripId={id}` | Elenco e creazione delle destinazioni di un viaggio |
+| `DELETE` | `/api/destinations/{id}` | Eliminazione di una destinazione |
+| `GET`, `POST` | `/api/itineraries?tripId={id}` | Elenco e creazione delle attività |
+| `DELETE` | `/api/itineraries/{id}` | Eliminazione di un'attività |
+| `GET`, `POST` | `/api/itinerary-plans?tripId={id}` e `/api/itinerary-plans` | Elenco e creazione degli itinerari su mappa |
+| `DELETE` | `/api/itinerary-plans/{id}` | Eliminazione di un itinerario su mappa |
+| `GET`, `POST` | `/api/expenses?tripId={id}` | Elenco e creazione delle spese |
+| `DELETE` | `/api/expenses/{id}` | Eliminazione di una spesa |
+| `GET`, `POST`, `DELETE` | `/api/shared-trips` | Ricerca, pubblicazione ed eliminazione degli annunci condivisi |
 
-### Go Standard Library
+La ricerca dei viaggi condivisi accetta i filtri facoltativi `origin`, `destination` e `date`, per esempio:
 
-The Go backend initially uses packages from the official Go Standard Library, without relying on external web frameworks.
+```text
+/api/shared-trips?origin=Torino&destination=Milano&date=2026-12-20
+```
 
-| Go Package | Purpose | Documentation |
-|---|---|---|
-| `fmt` | Formatting and printing messages | [fmt](https://pkg.go.dev/fmt) |
-| `log` | Logging messages and errors | [log](https://pkg.go.dev/log) |
-| `net/http` | HTTP server and request handling | [net/http](https://pkg.go.dev/net/http) |
-| `encoding/json` | JSON encoding and decoding for API communication | [encoding/json](https://pkg.go.dev/encoding/json) |
+Per eliminare un annuncio condiviso occorrono il parametro `id` e l'intestazione `X-Owner-Token` restituita al momento della pubblicazione.
 
-**Official Go Resources:**
+## Struttura del repository
 
-- [Go Official Website](https://go.dev/)
-- [Go Standard Library Documentation](https://pkg.go.dev/std)
-- [Go Source Code – Official Repository](https://go.dev/src/)
-- [Go Source Code – GitHub Repository](https://github.com/golang/go)
+```text
+TripFlow/
+├── backend/                 # Server Go, handler API e database SQLite locale
+├── frontend/
+│   ├── assets/               # Immagini e risorse grafiche
+│   ├── css/style.css         # Stili condivisi e layout responsive
+│   ├── js/                   # Logica JavaScript delle pagine
+│   └── *.html                # Pagine dell'applicazione
+├── go.mod
+├── go.sum
+└── README.md
+```
 
-### Project Architecture
+## Test e controlli
 
-TripFlow follows a client-server architecture.
+Dal percorso principale del repository:
 
-The backend, developed in Go, handles application logic, data management and incoming requests through REST APIs.
+```powershell
+go test ./...
+```
 
-The frontend, built with HTML, CSS and JavaScript, provides the user interface through which users interact with the platform.
+Il progetto non richiede un passaggio di compilazione separato per il frontend.
 
-SQLite is planned as the database solution for storing information related to users, trips and itineraries.
+## Note e limiti attuali
 
-In the future, the same REST API will also be reusable by a mobile application developed with Flutter.
+- L'applicazione è un progetto in sviluppo, pensato per l'esecuzione locale e la sperimentazione.
+- Non è presente un sistema di account o autenticazione per i viaggi personali e le relative API.
+- I viaggi condivisi sono consultabili pubblicamente; il codice proprietario protegge l'eliminazione dell'annuncio, ma non sostituisce un sistema completo di gestione degli utenti.
+- Non pubblicare dati personali reali in un'istanza esposta su Internet senza prima aggiungere autenticazione, protezioni adeguate e HTTPS.
+- Le mappe e la ricerca geografica dipendono da servizi esterni OpenStreetMap/Nominatim, soggetti a disponibilità e condizioni d'uso proprie.
+- Il database SQLite è locale all'istanza. Prima di rimuovere o sostituire `backend/tripflow.db`, esegui una copia di sicurezza se contiene dati da conservare.
 
-## 👨‍💻 Author
+## Autore
 
 **Alessandro Alzati**
 
-TripFlow is a personal development project created to explore and improve skills in backend development, REST API design, database management and modern web application development.
-
 ---
 
-*TripFlow – Plan your journey, enjoy the experience.*
+*TripFlow — Pianifica il viaggio, vivi l'esperienza.*

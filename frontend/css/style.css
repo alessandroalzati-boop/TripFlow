@@ -1,4 +1,4 @@
-﻿
+﻿@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap");
 /* =========================================
    TRIPFLOW - PREMIUM STYLESHEET
    ========================================= */
@@ -7868,4 +7868,299 @@ textarea:focus {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
+}
+
+/* =====================================================
+   TRIPFLOW - RESTYLE, PASSO 1: LE FONDAMENTA
+   Incolla tutto in FONDO al tuo style.css
+   ===================================================== */
+
+/* 1. VARIABILI */
+:root {
+    --tf-font: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+    --tf-r-s: 10px;
+    --tf-r-l: 20px;
+    --tf-shadow-s: 0 1px 2px rgba(19, 47, 53, .05), 0 8px 24px rgba(19, 47, 53, .06);
+    --tf-shadow-l: 0 2px 4px rgba(19, 47, 53, .05), 0 22px 44px rgba(19, 47, 53, .12);
+}
+
+/* 2. TESTI */
+:root body { font-family: var(--tf-font) !important; }
+
+:root body :is(h1, h2, h3) { text-wrap: balance; }
+:root body p { text-wrap: pretty; }
+:root body :is(button, input, select, textarea) { font-family: var(--tf-font); }
+
+/* 3. HEADER: resta fisso in tutte le pagine */
+:root body .header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* 4. PULSANTI: stessa forma ovunque */
+:root body :is(.nav-button, .button-primary, .btn-primary,
+               .trip-submit, .shared-button, .shared-submit-button) {
+    border-radius: 999px !important;
+    font-weight: 750;
+}
+
+/* 5. DECORAZIONE "ROTTA" sotto i titoli */
+:root body .section-heading:not(.itinerary-intro):not(.budget-intro):not(.transport-intro)::after {
+    content: "";
+    display: block;
+    width: 120px;
+    height: 10px;
+    margin: 22px auto 0;
+    background:
+        radial-gradient(circle at 5px 5px, var(--tf-sea) 5px, transparent 5.5px),
+        radial-gradient(circle at 115px 5px, var(--tf-coral) 5px, transparent 5.5px),
+        repeating-linear-gradient(90deg, var(--tf-sea) 0 7px, transparent 7px 13px)
+            center / 88px 2px no-repeat;
+}
+
+/* 6. CARD */
+:root body :is(.feature-card, .step-card, .transport-card, .budget-card,
+               .trip-card, .destination-card, .shared-trip-card,
+               .itinerary-card) {
+    border-radius: var(--tf-r-l) !important;
+    box-shadow: var(--tf-shadow-s) !important;
+}
+
+:root body :is(.feature-card, .step-card, .transport-card, .budget-card,
+               .trip-card, .destination-card, .shared-trip-card,
+               .itinerary-card):hover {
+    box-shadow: var(--tf-shadow-l) !important;
+}
+
+/* Correzione: la griglia dei viaggi non deve sembrare una card */
+:root body .trips-list {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* 7. CAMPI DEI MODULI */
+:root body :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+    min-height: 52px;
+    border-radius: var(--tf-r-s) !important;
+    font-size: 16px; /* evita lo zoom automatico su iPhone */
+}
+
+:root body :is(input[type="checkbox"], input[type="radio"]) {
+    width: 18px;
+    min-height: 18px;
+    accent-color: var(--tf-sea);
+}
+
+/* 8. ANIMAZIONI RIDOTTE */
+@media (prefers-reduced-motion: reduce) {
+    :root body * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* COLORI DELLE SEZIONI */
+:root body .features {
+    background: #E6F2F0 !important; /* verde acqua */
+}
+
+:root body .how-it-works {
+    background: #FBF0E0 !important; /* sabbia */
+}
+
+:root body .cta-section {
+    background: #123F45 !important; /* petrolio scuro */
+}
+
+:root body .cta-section .trip-form-heading :is(h2, p, .section-label) {
+    color: #FFFFFF !important;
+}
+
+/* TEMA DELLA HOME NELLE ALTRE PAGINE */
+
+/* Sfondo verde acqua */
+:root body:not(:has(.hero)) {
+    background: #E6F2F0 !important;
+}
+
+/* Le pagine lasciano vedere lo sfondo */
+:root body :is(.my-trips, .itineraries-page, .create-itinerary-page,
+               .budget-page, .train-page, .transport-page,
+               .shared-search-section) {
+    background: transparent !important;
+}
+
+/* Sezioni sabbia, per alternare */
+:root body :is(.shared-info, .shared-publish-section) {
+    background: #FBF0E0 !important;
+}
+
+/* Footer scuro ovunque */
+:root body .footer {
+    background: #003F50 !important;
+}
+
+:root body .footer :is(p, .footer-logo, .footer-copy) {
+    color: #FFFFFF !important;
+}
+
+/* PAGINA TRASPORTI */
+
+/* Titolo e testi bianchi nel banner */
+:root body .transport-intro :is(h1, p) {
+    color: #FFFFFF !important;
+}
+:root body .transport-intro .section-label {
+    color: #A7E9E1 !important;
+}
+
+/* Margini ai lati */
+:root body .transport-content {
+    width: min(1200px, 92%);
+}
+
+/* "Rotta" sotto il titolo, come nella home */
+:root body .transport-heading::after {
+    content: "";
+    display: block;
+    width: 90px;
+    margin: 18px auto 0;
+    border-top: 4px dashed #F1A45B;
+}
+
+/* Card colorate in alto */
+:root body .transport-card {
+    border-top: 6px solid #087F82 !important;
+}
+
+/* "Visualizza mappa" diventa un pulsante */
+:root body .transport-card span {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: #F1A45B;
+    color: #132F35;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* Footer centrato */
+:root body .footer {
+    text-align: center;
+    padding: 35px 20px;
+}
+
+/* =====================================================
+   TRIPFLOW - PASSO 2: TUTTE LE PAGINE
+   Incolla in FONDO a style.css
+   ===================================================== */
+
+/* ---------- IN COMUNE ---------- */
+
+/* Titoli principali fuori dai banner */
+:root body .section-heading h1 {
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 1.15;
+    margin-bottom: 14px;
+}
+
+/* Spazio interno nei campi di testo */
+:root body :is(textarea, select) { padding: 12px 15px; }
+:root body textarea { min-height: 120px; resize: vertical; }
+
+/* Pulsanti secondari (prima senza stile) */
+:root body .btn-secondary,
+:root body .shared-button-outline {
+    padding: 13px 22px;
+    border-radius: 999px;
+    font-weight: 700;
+}
+:root body .btn-secondary {
+    border: 2px solid #087F82;
+    background: transparent;
+    color: #05636D;
+}
+:root body .btn-primary { padding: 13px 22px; font-weight: 700; }
+
+
+/* ---------- I MIEI VIAGGI ---------- */
+
+/* Niente colonna vuota nel banner */
+:root body .hero-content:not(:has(.hero-visual)) {
+    grid-template-columns: 1fr !important;
+}
+
+/* Numeri grandi nei contatori */
+:root body .feature-card h3[id$="-count"] {
+    font-size: 52px;
+    line-height: 1;
+    color: #087F82 !important;
+}
+
+
+/* ---------- AUTO, AEREO, AUTOBUS ---------- */
+
+/* Banner meno alto */
+:root body .section-heading.transport-intro {
+    height: auto !important;
+    min-height: 380px !important;
+    padding: 70px 24px !important;
+}
+
+/* Campi su due colonne */
+:root body :is(#bus-form, #car-form, #flight-form) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+:root body :is(#bus-form, #car-form, #flight-form) .btn-primary {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 0;
+}
+
+/* CORREZIONE: testo bianco su card bianca */
+:root body .train-info-card {
+    background: #123F45 !important;
+}
+
+
+/* ---------- BUDGET ---------- */
+
+:root body .budget-page { padding-top: 0 !important; }
+
+
+/* ---------- CREA ITINERARIO ---------- */
+
+:root body .itinerary-sidebar .itinerary-search { margin-bottom: 20px; }
+
+:root body .itinerary-actions :is(button) { margin-top: 10px; }
+
+
+/* ---------- VIAGGI CONDIVISI ---------- */
+
+:root body .shared-info .section-label {
+    color: #05636D !important;
+}
+:root body .shared-form-title {
+    margin-bottom: 24px;
+    color: #123F45;
+}
+
+
+/* ---------- IL MIO VIAGGIO ---------- */
+
+/* Sezioni con solo il titolo: più compatte, in un riquadro */
+:root body main > .section:not(:first-child):has(> .container > .section-heading:only-child) {
+    padding: 20px 0 !important;
+}
+:root body main > .section:not(:first-child) > .container > .section-heading:only-child {
+    margin-bottom: 0;
+    padding: 34px 24px;
+    background: #FFFEFA;
+    border: 2px dashed #9FC9C6;
+    border-radius: 20px;
 }

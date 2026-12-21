@@ -133,13 +133,13 @@ The frontend does not require a separate build step.
 ## Current Notes and Limitations
 
 - The application is a project under development, intended for local use and experimentation.
+- Transportation information and route results may not always be fully accurate or complete. Some data may be missing or incorrectly displayed because it was not possible to retrieve and integrate all the information required for accurate transportation filtering. The available results should therefore be considered indicative and not used as a source of verified travel information.
 - There is currently no account or authentication system for personal trips and their related APIs.
 - Phone numbers submitted for shared trips are only checked for their format (9 to 15 digits, with an optional `+`): TripFlow does not verify whether the number exists, is reachable, or actually belongs to the person who entered it.
 - Shared trips are publicly accessible. The owner token protects listing deletion, but it does not replace a complete user management system.
 - Do not publish real personal data on an Internet-facing instance without first implementing authentication, appropriate security measures, and HTTPS.
 - Maps and geographic search depend on external OpenStreetMap/Nominatim services, which are subject to their own availability and terms of use.
 - The SQLite database is local to each instance. Before removing or replacing `backend/tripflow.db`, create a backup if it contains data you want to keep.
-
 ## Author
 
 **Alessandro Alzati**

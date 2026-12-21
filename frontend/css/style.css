@@ -8164,3 +8164,21 @@ textarea:focus {
     border: 2px dashed #9FC9C6;
     border-radius: 20px;
 }
+
+/* NUOVO SFONDO BANNER TRASPORTI */
+
+body .section-heading.transport-intro {
+    background:
+        linear-gradient(
+            rgba(0, 45, 55, 0.55),
+            rgba(0, 45, 55, 0.55)
+        ),
+        url("../assets/sfondo_trasporti.jpeg") center center / cover no-repeat !important;
+}
+
+
+.shared-hero {
+    background:
+        linear-gradient(100deg, rgba(12, 49, 53, 0.65), rgba(11, 88, 88, 0.35)),
+        url("../assets/sfondo_viaggi_condivisi.jpeg") center 55% / cover no-repeat !important;
+}

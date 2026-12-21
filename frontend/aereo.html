@@ -7,16 +7,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-        content="TripFlow: organizza i tuoi viaggi in aereo, cerca aeroporti e visualizza i percorsi.">
+        content="TripFlow: organizza i tuoi viaggi in aereo e cerca collegamenti tra aeroporti.">
 
-    <title>TripFlow | Viaggi in aereo</title>
+    <title>TripFlow | Viaggia in aereo</title>
 
     <link rel="stylesheet" href="./css/style.css">
 </head>
 
 <body>
 
-    <!-- HEADER -->
     <header class="header">
         <nav class="navbar">
 
@@ -39,7 +38,6 @@
 
     <main>
 
-        <!-- INTRODUZIONE -->
         <section class="section-heading transport-intro">
 
             <span class="section-label">ORGANIZZA IL TUO VIAGGIO</span>
@@ -47,27 +45,25 @@
             <h1>Viaggia in aereo</h1>
 
             <p>
-                Cerca gli aeroporti, organizza i tuoi spostamenti
-                e scopri il percorso del tuo prossimo volo.
+                Cerca voli e organizza il tuo prossimo viaggio
+                partendo dall'aeroporto che preferisci.
             </p>
 
         </section>
 
-        <!-- CONTENUTO -->
         <section class="train-page">
 
             <div class="train-content">
 
-                <!-- RICERCA -->
                 <div class="train-heading">
 
-                    <span class="section-label">RICERCA VOLI</span>
+                    <span class="section-label">PIANIFICA IL VIAGGIO</span>
 
                     <h2>Da dove vuoi partire?</h2>
 
                     <p>
-                        Inserisci gli aeroporti e la data del viaggio
-                        per visualizzare il percorso.
+                        Inserisci la città o l'aeroporto di partenza
+                        e quello di destinazione.
                     </p>
 
                 </div>
@@ -77,20 +73,23 @@
                     <form id="flight-form">
 
                         <div class="train-input-group">
+
                             <label for="flight-origin">
-                                Aeroporto di partenza
+                                Partenza
                             </label>
 
                             <input
                                 type="text"
                                 id="flight-origin"
-                                placeholder="Es. Aeroporto di Torino Caselle"
+                                placeholder="Es. Aeroporto di Torino"
                                 required>
+
                         </div>
 
                         <div class="train-input-group">
+
                             <label for="flight-destination">
-                                Aeroporto di destinazione
+                                Destinazione
                             </label>
 
                             <input
@@ -98,39 +97,29 @@
                                 id="flight-destination"
                                 placeholder="Es. Aeroporto di Roma Fiumicino"
                                 required>
-                        </div>
 
-                        <div class="train-input-group flight-date-group">
-                            <label for="flight-date">
-                                Data di partenza
-                            </label>
-
-                            <input
-                                type="date"
-                                id="flight-date"
-                                required>
                         </div>
 
                         <button type="submit" class="btn-primary">
-                            ✈️ Cerca percorso
+                            ✈️ Cerca voli
                         </button>
 
                     </form>
 
                 </div>
 
-                <!-- MAPPA -->
                 <div class="train-map-card">
 
                     <div class="train-map-heading">
 
                         <div>
-                            <h2>Google Maps</h2>
+
+                            <h2>Località del viaggio</h2>
 
                             <p>
-                                Visualizza gli aeroporti e il percorso
-                                del tuo viaggio.
+                                Visualizza gli aeroporti e le località selezionate.
                             </p>
+
                         </div>
 
                         <span class="train-map-icon">✈️</span>
@@ -139,8 +128,8 @@
 
                     <iframe
                         id="flight-map"
-                        title="Mappa Google Maps degli aeroporti"
-                        src="https://maps.google.com/maps?q=Aeroporto%20di%20Torino%20Caselle&t=&z=7&output=embed"
+                        title="Mappa delle località del viaggio aereo"
+                        src="https://maps.google.com/maps?q=Torino%20airport&t=&z=6&output=embed"
                         width="100%"
                         height="500"
                         style="border:0;"
@@ -150,31 +139,27 @@
 
                 </div>
 
-                <!-- MESSAGGIO -->
                 <p id="flight-message" class="train-message" aria-live="polite">
-                    Inserisci gli aeroporti per visualizzare il percorso.
+                    Inserisci partenza e destinazione per cercare un volo.
                 </p>
 
-                <!-- INFORMAZIONI -->
                 <div class="train-info-card">
 
                     <h3>Informazioni sul servizio</h3>
 
                     <p>
-                        TripFlow utilizza Google Maps per visualizzare
-                        gli aeroporti e le località inserite.
+                        TripFlow permette di individuare le località
+                        e gli aeroporti del viaggio attraverso Google Maps.
                     </p>
 
                     <p>
-                        La mappa non fornisce informazioni in tempo reale
-                        sui voli. Per consultare orari, prezzi, ritardi
-                        e disponibilità dei biglietti, verifica i dati
-                        direttamente sui siti delle compagnie aeree.
+                        La ricerca dei voli viene aperta separatamente.
+                        Prezzi, orari, disponibilità e condizioni dipendono
+                        dalle compagnie aeree e dai servizi di prenotazione.
                     </p>
 
                 </div>
 
-                <!-- RITORNO -->
                 <div class="train-back">
 
                     <a href="./trasporti.html" class="btn-primary">
@@ -189,12 +174,10 @@
 
     </main>
 
-    <!-- FOOTER -->
     <footer class="footer">
         <p>© 2026 TripFlow - Organizza il tuo prossimo viaggio.</p>
     </footer>
 
-    <!-- JAVASCRIPT -->
     <script>
 
         const flightForm = document.getElementById("flight-form");
@@ -207,6 +190,7 @@
 
             event.preventDefault();
 
+            // Recupera le località inserite.
             const origin = document
                 .getElementById("flight-origin")
                 .value.trim();
@@ -215,18 +199,16 @@
                 .getElementById("flight-destination")
                 .value.trim();
 
-            const date = document
-                .getElementById("flight-date")
-                .value;
-
-            if (!origin || !destination || !date) {
+            // Controlla i campi.
+            if (!origin || !destination) {
 
                 flightMessage.textContent =
-                    "Compila tutti i campi prima di continuare.";
+                    "Inserisci partenza e destinazione.";
 
                 return;
             }
 
+            // Controlla che le località siano diverse.
             if (origin.toLowerCase() === destination.toLowerCase()) {
 
                 flightMessage.textContent =
@@ -235,32 +217,45 @@
                 return;
             }
 
-            const route = `Da ${origin} a ${destination}`;
+            // Mostra entrambe le località sulla mappa.
+            const mapQuery = origin + " to " + destination;
 
-            const mapUrl =
-                "https://maps.google.com/maps?q=" +
-                encodeURIComponent(route) +
-                "&t=&z=7&output=embed";
+            const mapUrl = new URL(
+                "https://maps.google.com/maps"
+            );
 
-            flightMap.src = mapUrl;
+            mapUrl.searchParams.set("q", mapQuery);
+
+            mapUrl.searchParams.set("t", "");
+
+            mapUrl.searchParams.set("z", "5");
+
+            mapUrl.searchParams.set("output", "embed");
+
+            flightMap.src = mapUrl.toString();
+
+            // Prepara la ricerca dei voli.
+            const searchQuery =
+                "voli da " + origin + " a " + destination;
+
+            const searchUrl =
+                "https://www.google.com/search?q=" +
+                encodeURIComponent(searchQuery);
+
+            // Apre la ricerca in una nuova scheda.
+            window.open(
+                searchUrl,
+                "_blank",
+                "noopener,noreferrer"
+            );
 
             flightMessage.textContent =
-                "Mappa aggiornata! Controlla gli aeroporti e il percorso visualizzato.";
+                "Mappa aggiornata! La ricerca dei voli è stata aperta in una nuova scheda.";
 
         });
-
-        // Imposta come data minima quella di oggi.
-        const flightDate = document.getElementById("flight-date");
-
-        const today = new Date();
-
-        const localToday = new Date(
-            today.getTime() - today.getTimezoneOffset() * 60000
-        ).toISOString().split("T")[0];
-
-        flightDate.min = localToday;
 
     </script>
 
 </body>
+
 </html>

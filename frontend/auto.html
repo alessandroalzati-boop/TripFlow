@@ -1,4 +1,4 @@
-
+ 
 <!DOCTYPE html>
 <html lang="it">
 
@@ -156,7 +156,7 @@
                     <iframe
                         id="car-map"
                         title="Mappa Google Maps del percorso in auto"
-                        src="https://maps.google.com/maps?q=Torino&t=&z=10&output=embed"
+                        src="https://maps.google.com/maps?output=embed&saddr=Torino&daddr=Milano&dirflg=d"
                         width="100%"
                         height="500"
                         style="border:0;"
@@ -178,7 +178,7 @@
 
                     <p>
                         TripFlow utilizza Google Maps per visualizzare
-                        i percorsi stradali tra le località inserite.
+                        i percorsi stradali in automobile tra le località inserite.
                     </p>
 
                     <p>
@@ -223,6 +223,7 @@
 
             event.preventDefault();
 
+            // Recupera i dati inseriti.
             const origin = document
                 .getElementById("car-origin")
                 .value.trim();
@@ -235,7 +236,7 @@
                 .getElementById("car-route")
                 .value;
 
-            // Controllo dei campi
+            // Controlla che i campi siano compilati.
             if (!origin || !destination) {
 
                 carMessage.textContent =
@@ -244,7 +245,7 @@
                 return;
             }
 
-            // Controllo delle località
+            // Controlla che partenza e destinazione siano diverse.
             if (origin.toLowerCase() === destination.toLowerCase()) {
 
                 carMessage.textContent =
@@ -253,19 +254,33 @@
                 return;
             }
 
-            // Aggiornamento della mappa
-            const mapUrl =
-                "https://maps.google.com/maps?output=embed&dirflg=d&saddr=" +
-                encodeURIComponent(origin) +
-                "&daddr=" +
-                encodeURIComponent(destination) +
-                (routeType === "1" ? "&avoid=highways" : "");
+            // Costruisce il collegamento per Google Maps.
+            const mapUrl = new URL(
+                "https://maps.google.com/maps"
+            );
 
-            carMap.src = mapUrl;
+            mapUrl.searchParams.set("output", "embed");
 
-            // Messaggio di conferma
+            mapUrl.searchParams.set("saddr", origin);
+
+            mapUrl.searchParams.set("daddr", destination);
+
+            // Imposta la modalità automobile.
+            mapUrl.searchParams.set("dirflg", "d");
+
+            // Evita le autostrade se richiesto.
+            if (routeType === "1") {
+
+                mapUrl.searchParams.set("avoid", "highways");
+
+            }
+
+            // Aggiorna la mappa.
+            carMap.src = mapUrl.toString();
+
+            // Mostra il messaggio di conferma.
             carMessage.textContent =
-                "Percorso aggiornato! Visualizza la mappa direttamente qui sotto.";
+                "Percorso stradale aggiornato! Modalità automobile selezionata.";
 
         });
 

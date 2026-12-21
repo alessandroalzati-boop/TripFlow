@@ -7,16 +7,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-        content="TripFlow: organizza i tuoi viaggi in autobus e visualizza i percorsi.">
+        content="TripFlow: organizza i tuoi viaggi in autobus e visualizza i collegamenti con i mezzi pubblici.">
 
-    <title>TripFlow | Viaggi in autobus</title>
+    <title>TripFlow | Viaggia in autobus</title>
 
     <link rel="stylesheet" href="./css/style.css">
 </head>
 
 <body>
 
-    <!-- HEADER -->
     <header class="header">
         <nav class="navbar">
 
@@ -39,7 +38,6 @@
 
     <main>
 
-        <!-- INTRODUZIONE -->
         <section class="section-heading transport-intro">
 
             <span class="section-label">ORGANIZZA IL TUO VIAGGIO</span>
@@ -47,27 +45,25 @@
             <h1>Viaggia in autobus</h1>
 
             <p>
-                Scopri i collegamenti in autobus, organizza i tuoi spostamenti
-                e visualizza il percorso del tuo prossimo viaggio.
+                Cerca i collegamenti con i mezzi pubblici
+                e pianifica il tuo prossimo spostamento.
             </p>
 
         </section>
 
-        <!-- CONTENUTO -->
         <section class="train-page">
 
             <div class="train-content">
 
-                <!-- RICERCA -->
                 <div class="train-heading">
 
-                    <span class="section-label">RICERCA PERCORSI</span>
+                    <span class="section-label">PIANIFICA IL PERCORSO</span>
 
                     <h2>Dove vuoi andare?</h2>
 
                     <p>
-                        Inserisci la città di partenza e quella di destinazione
-                        per visualizzare il percorso.
+                        Inserisci il punto di partenza e la destinazione
+                        per visualizzare i collegamenti disponibili.
                     </p>
 
                 </div>
@@ -79,7 +75,7 @@
                         <div class="train-input-group">
 
                             <label for="bus-origin">
-                                Città di partenza
+                                Punto di partenza
                             </label>
 
                             <input
@@ -93,7 +89,7 @@
                         <div class="train-input-group">
 
                             <label for="bus-destination">
-                                Città di destinazione
+                                Destinazione
                             </label>
 
                             <input
@@ -105,24 +101,25 @@
                         </div>
 
                         <button type="submit" class="btn-primary">
-                            🚌 Cerca percorso
+                            🚌 Cerca collegamenti
                         </button>
 
                     </form>
 
                 </div>
 
-                <!-- MAPPA -->
                 <div class="train-map-card">
 
                     <div class="train-map-heading">
 
                         <div>
+
                             <h2>Google Maps</h2>
 
                             <p>
-                                Visualizza il percorso tra le località selezionate.
+                                Visualizza i collegamenti con i mezzi pubblici.
                             </p>
+
                         </div>
 
                         <span class="train-map-icon">🚌</span>
@@ -131,8 +128,8 @@
 
                     <iframe
                         id="bus-map"
-                        title="Mappa Google Maps del percorso in autobus"
-                        src="https://maps.google.com/maps?q=Torino&t=&z=10&output=embed"
+                        title="Mappa dei collegamenti con i mezzi pubblici"
+                        src="https://maps.google.com/maps?output=embed&saddr=Torino&daddr=Milano&dirflg=r"
                         width="100%"
                         height="500"
                         style="border:0;"
@@ -142,31 +139,31 @@
 
                 </div>
 
-                <!-- MESSAGGIO -->
                 <p id="bus-message" class="train-message" aria-live="polite">
-                    Inserisci le città per cercare il tuo percorso.
+                    Inserisci partenza e destinazione per cercare i collegamenti.
                 </p>
 
-                <!-- INFORMAZIONI -->
                 <div class="train-info-card">
 
                     <h3>Informazioni sul servizio</h3>
 
                     <p>
                         TripFlow utilizza Google Maps per visualizzare
-                        le località e i percorsi disponibili.
+                        i collegamenti disponibili con i mezzi pubblici.
                     </p>
 
                     <p>
-                        La mappa non garantisce la disponibilità di collegamenti
-                        in autobus né mostra necessariamente orari e prezzi.
-                        Per verificare corse, tariffe e biglietti, consulta
-                        i siti ufficiali delle compagnie di trasporto.
+                        Le tratte, gli orari e la disponibilità dei collegamenti
+                        dipendono dalle informazioni fornite da Google Maps
+                        e dalle aziende di trasporto.
+                    </p>
+
+                    <p>
+                        Verifica sempre gli orari aggiornati prima della partenza.
                     </p>
 
                 </div>
 
-                <!-- RITORNO -->
                 <div class="train-back">
 
                     <a href="./trasporti.html" class="btn-primary">
@@ -181,12 +178,10 @@
 
     </main>
 
-    <!-- FOOTER -->
     <footer class="footer">
         <p>© 2026 TripFlow - Organizza il tuo prossimo viaggio.</p>
     </footer>
 
-    <!-- JAVASCRIPT -->
     <script>
 
         const busForm = document.getElementById("bus-form");
@@ -199,6 +194,7 @@
 
             event.preventDefault();
 
+            // Recupera partenza e destinazione.
             const origin = document
                 .getElementById("bus-origin")
                 .value.trim();
@@ -207,14 +203,16 @@
                 .getElementById("bus-destination")
                 .value.trim();
 
+            // Controlla i campi.
             if (!origin || !destination) {
 
                 busMessage.textContent =
-                    "Inserisci entrambe le località.";
+                    "Inserisci partenza e destinazione.";
 
                 return;
             }
 
+            // Controlla che le località siano diverse.
             if (origin.toLowerCase() === destination.toLowerCase()) {
 
                 busMessage.textContent =
@@ -223,21 +221,30 @@
                 return;
             }
 
-            const route = `Da ${origin} a ${destination}`;
+            // Crea il collegamento a Google Maps.
+            const mapUrl = new URL(
+                "https://maps.google.com/maps"
+            );
 
-            const mapUrl =
-                "https://maps.google.com/maps?q=" +
-                encodeURIComponent(route) +
-                "&t=&z=9&output=embed";
+            mapUrl.searchParams.set("output", "embed");
 
-            busMap.src = mapUrl;
+            mapUrl.searchParams.set("saddr", origin);
+
+            mapUrl.searchParams.set("daddr", destination);
+
+            // Richiede la modalità trasporto pubblico.
+            mapUrl.searchParams.set("dirflg", "r");
+
+            // Aggiorna la mappa.
+            busMap.src = mapUrl.toString();
 
             busMessage.textContent =
-                "Mappa aggiornata! Controlla il percorso visualizzato su Google Maps.";
+                "Ricerca dei collegamenti con i mezzi pubblici aggiornata!";
 
         });
 
     </script>
 
 </body>
+
 </html>

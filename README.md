@@ -1,47 +1,47 @@
 # TripFlow
 
-TripFlow è una web app in italiano per organizzare i dettagli di un viaggio in un unico posto: tappe, attività, alloggi, itinerari su mappa, spese e viaggi condivisi.
+TripFlow is an Italian-language web application designed to organize all the details of a trip in one place: destinations, activities, accommodations, map-based itineraries, expenses, and shared trips.
 
-Il progetto è in sviluppo e usa un backend Go, un frontend HTML/CSS/JavaScript senza framework e un database SQLite.
+The project is under development and uses a Go backend, a framework-free HTML/CSS/JavaScript frontend, and an SQLite database.
 
-## Funzionalità
+## Features
 
-- **Viaggi:** crea e consulta viaggi con partenza, tappe intermedie, destinazione, date e budget.
-- **Destinazioni e alloggi:** salva luoghi e sistemazioni associati a un viaggio.
-- **Attività:** organizza le attività del viaggio per data e orario.
-- **Itinerari su mappa:** cerca luoghi, aggiungi tappe e visualizza il percorso con OpenStreetMap.
-- **Budget:** registra le spese e consulta il riepilogo del budget del viaggio.
-- **Viaggi condivisi:** cerca e pubblica annunci con partenza, destinazione, data, mezzo e costo per persona.
-- **Trasporti:** pagine dedicate a treno, aereo, autobus e auto.
-- **Interfaccia responsive:** layout utilizzabile da desktop, tablet e smartphone.
+- **Trips:** Create and view trips with departure locations, intermediate stops, destinations, dates, and budgets.
+- **Destinations and accommodations:** Save places and accommodations associated with a trip.
+- **Activities:** Organize trip activities by date and time.
+- **Map-based itineraries:** Search for places, add stops, and view routes using OpenStreetMap.
+- **Budget:** Record expenses and view a summary of the trip budget.
+- **Shared trips:** Search for and publish listings with departure locations, destinations, dates, transportation methods, and costs per person.
+- **Transportation:** Dedicated pages for trains, flights, buses, and cars.
+- **Responsive interface:** Layout designed for desktop computers, tablets, and smartphones.
 
-Le pagine dedicate ai trasporti costituiscono l'interfaccia di pianificazione: non sono collegate a sistemi di prenotazione o a fornitori di orari e tariffe in tempo reale.
+The transportation pages provide a trip-planning interface. They are not connected to booking systems or providers of real-time schedules and fares.
 
-## Tecnologie
+## Technologies
 
-| Tecnologia | Utilizzo |
+| Technology | Purpose |
 |---|---|
-| Go | Server HTTP e API REST |
-| SQLite | Persistenza dei viaggi e dei relativi dati |
-| HTML, CSS e JavaScript | Interfaccia web e comportamento client |
-| Leaflet | Visualizzazione delle mappe |
-| OpenStreetMap e Nominatim | Piastrelle della mappa e ricerca geografica |
+| Go | HTTP server and REST API |
+| SQLite | Storage of trips and related data |
+| HTML, CSS, and JavaScript | Web interface and client-side functionality |
+| Leaflet | Map visualization |
+| OpenStreetMap and Nominatim | Map tiles and geographic search |
 
-Il backend usa il driver SQLite `modernc.org/sqlite`. Il progetto frontend non richiede Node.js o un processo di build.
+The backend uses the `modernc.org/sqlite` SQLite driver. The frontend project does not require Node.js or a build process.
 
-## Interfaccia
+## Interface
 
-L'interfaccia è in italiano e usa un foglio di stile condiviso in `frontend/css/style.css`. Il design usa una palette ispirata ai paesaggi mediterranei, immagini locali, layout responsive e transizioni leggere; le animazioni rispettano l'impostazione di sistema per la riduzione del movimento.
+The interface is in Italian and uses a shared stylesheet located at `frontend/css/style.css`. The design features a color palette inspired by Mediterranean landscapes, local images, responsive layouts, and subtle transitions. Animations respect the system preference for reduced motion.
 
-## Requisiti
+## Requirements
 
-- Go **1.27.5**, come dichiarato in `go.mod`.
-- Un browser moderno.
-- Connessione Internet per caricare le mappe e usare la ricerca geografica basata sui servizi OpenStreetMap.
+- Go **1.27.5**, as specified in `go.mod`.
+- A modern web browser.
+- An Internet connection to load maps and use geographic search powered by OpenStreetMap services.
 
-## Avvio in locale
+## Running Locally
 
-Clona il repository e avvia il server dalla cartella `backend`:
+Clone the repository and start the server from the `backend` directory:
 
 ```powershell
 git clone https://github.com/alessandroalzati-boop/TripFlow.git
@@ -49,101 +49,101 @@ Set-Location TripFlow\backend
 go run .
 ```
 
-Il server stampa l'indirizzo locale all'avvio:
+The server prints the local address when it starts:
 
 ```text
 http://localhost:8080
 ```
 
-Apri l'indirizzo nel browser. Per arrestare il server, premi `Ctrl+C` nel terminale.
+Open the address in your browser. To stop the server, press `Ctrl+C` in the terminal.
 
-> **Importante:** esegui `go run .` da `backend`. Il server serve i file statici da `../frontend` e apre `tripflow.db` in base alla cartella di lavoro corrente.
+> **Important:** Run `go run .` from the `backend` directory. The server serves static files from `../frontend` and opens `tripflow.db` relative to the current working directory.
 
-Al primo avvio, TripFlow crea le tabelle SQLite necessarie se non esistono. Il database locale si trova quindi in `backend/tripflow.db`; il file e i relativi file temporanei sono esclusi da Git.
+On the first launch, TripFlow automatically creates the required SQLite tables if they do not already exist. The local database is therefore stored in `backend/tripflow.db`; the database file and its temporary files are excluded from Git.
 
-## Pagine principali
+## Main Pages
 
-Le pagine sono file HTML autonomi dentro `frontend/`:
+The pages are standalone HTML files located inside `frontend/`:
 
-| Pagina | Scopo |
+| Page | Purpose |
 |---|---|
-| `index.html` | Home e creazione di un viaggio |
-| `destinazioni.html` | Elenco dei viaggi |
-| `viaggio.html` | Dettagli e organizzazione di un viaggio |
-| `hotel.html` | Alloggi |
-| `itinerari.html` | Elenco degli itinerari |
-| `crea-itinerario.html` | Creazione di un percorso su mappa |
-| `budget.html` | Riepilogo e gestione delle spese |
-| `trasporti.html` | Scelta del mezzo di trasporto |
-| `treno.html`, `aereo.html`, `autobus.html`, `auto.html` | Pagine dei singoli mezzi |
-| `viaggi-condivisi.html` | Ricerca e pubblicazione di viaggi condivisi |
+| `index.html` | Home page and trip creation |
+| `destinazioni.html` | Trip list |
+| `viaggio.html` | Trip details and organization |
+| `hotel.html` | Accommodations |
+| `itinerari.html` | Itinerary list |
+| `crea-itinerario.html` | Create a map-based route |
+| `budget.html` | Expense overview and management |
+| `trasporti.html` | Transportation method selection |
+| `treno.html`, `aereo.html`, `autobus.html`, `auto.html` | Individual transportation pages |
+| `viaggi-condivisi.html` | Search and publish shared trips |
 
-## API HTTP
+## HTTP API
 
-Le API sono servite dallo stesso host della web app. Gli endpoint che ricevono o restituiscono dati usano JSON.
+The APIs are served from the same host as the web application. Endpoints that receive or return data use JSON.
 
-| Metodo | Endpoint | Descrizione |
+| Method | Endpoint | Description |
 |---|---|---|
-| `GET` | `/api/health` | Controllo dello stato del server |
-| `GET`, `POST` | `/api/trips` | Elenco e creazione dei viaggi |
-| `GET`, `DELETE` | `/api/trips/{id}` | Lettura ed eliminazione di un viaggio |
-| `GET`, `POST` | `/api/destinations?tripId={id}` | Elenco e creazione delle destinazioni di un viaggio |
-| `DELETE` | `/api/destinations/{id}` | Eliminazione di una destinazione |
-| `GET`, `POST` | `/api/itineraries?tripId={id}` | Elenco e creazione delle attività |
-| `DELETE` | `/api/itineraries/{id}` | Eliminazione di un'attività |
-| `GET`, `POST` | `/api/itinerary-plans?tripId={id}` e `/api/itinerary-plans` | Elenco e creazione degli itinerari su mappa |
-| `DELETE` | `/api/itinerary-plans/{id}` | Eliminazione di un itinerario su mappa |
-| `GET`, `POST` | `/api/expenses?tripId={id}` | Elenco e creazione delle spese |
-| `DELETE` | `/api/expenses/{id}` | Eliminazione di una spesa |
-| `GET`, `POST`, `DELETE` | `/api/shared-trips` | Ricerca, pubblicazione ed eliminazione degli annunci condivisi |
+| `GET` | `/api/health` | Server health check |
+| `GET`, `POST` | `/api/trips` | List and create trips |
+| `GET`, `DELETE` | `/api/trips/{id}` | Retrieve and delete a trip |
+| `GET`, `POST` | `/api/destinations?tripId={id}` | List and create destinations for a trip |
+| `DELETE` | `/api/destinations/{id}` | Delete a destination |
+| `GET`, `POST` | `/api/itineraries?tripId={id}` | List and create activities |
+| `DELETE` | `/api/itineraries/{id}` | Delete an activity |
+| `GET`, `POST` | `/api/itinerary-plans?tripId={id}` and `/api/itinerary-plans` | List and create map-based itineraries |
+| `DELETE` | `/api/itinerary-plans/{id}` | Delete a map-based itinerary |
+| `GET`, `POST` | `/api/expenses?tripId={id}` | List and create expenses |
+| `DELETE` | `/api/expenses/{id}` | Delete an expense |
+| `GET`, `POST`, `DELETE` | `/api/shared-trips` | Search, publish, and delete shared trip listings |
 
-La ricerca dei viaggi condivisi accetta i filtri facoltativi `origin`, `destination` e `date`, per esempio:
+Shared trip searches accept the optional filters `origin`, `destination`, and `date`, for example:
 
 ```text
-/api/shared-trips?origin=Torino&destination=Milano&date=2026-12-20
+/api/shared-trips?origin=Turin&destination=Milan&date=2026-12-20
 ```
 
-Per eliminare un annuncio condiviso occorrono il parametro `id` e l'intestazione `X-Owner-Token` restituita al momento della pubblicazione.
+To delete a shared trip listing, the `id` parameter and the `X-Owner-Token` header returned when the listing was published are required.
 
-## Struttura del repository
+## Repository Structure
 
 ```text
 TripFlow/
-├── backend/                 # Server Go, handler API e database SQLite locale
+├── backend/                 # Go server, API handlers, and local SQLite database
 ├── frontend/
-│   ├── assets/               # Immagini e risorse grafiche
-│   ├── css/style.css         # Stili condivisi e layout responsive
-│   ├── js/                   # Logica JavaScript delle pagine
-│   └── *.html                # Pagine dell'applicazione
+│   ├── assets/               # Images and graphic resources
+│   ├── css/style.css         # Shared styles and responsive layouts
+│   ├── js/                   # JavaScript logic for individual pages
+│   └── *.html                # Application pages
 ├── go.mod
 ├── go.sum
 └── README.md
 ```
 
-## Test e controlli
+## Tests and Checks
 
-Dal percorso principale del repository:
+From the repository root directory:
 
 ```powershell
 go test ./...
 ```
 
-Il progetto non richiede un passaggio di compilazione separato per il frontend.
+The frontend does not require a separate build step.
 
-## Note e limiti attuali
+## Current Notes and Limitations
 
-- L'applicazione è un progetto in sviluppo, pensato per l'esecuzione locale e la sperimentazione.
-- Non è presente un sistema di account o autenticazione per i viaggi personali e le relative API.
-- Il numero di telefono dei viaggi condivisi viene controllato solo nel formato (da 9 a 15 cifre, con `+` facoltativo): TripFlow non verifica che esista, sia raggiungibile o appartenga davvero a chi lo inserisce.
-- I viaggi condivisi sono consultabili pubblicamente; il codice proprietario protegge l'eliminazione dell'annuncio, ma non sostituisce un sistema completo di gestione degli utenti.
-- Non pubblicare dati personali reali in un'istanza esposta su Internet senza prima aggiungere autenticazione, protezioni adeguate e HTTPS.
-- Le mappe e la ricerca geografica dipendono da servizi esterni OpenStreetMap/Nominatim, soggetti a disponibilità e condizioni d'uso proprie.
-- Il database SQLite è locale all'istanza. Prima di rimuovere o sostituire `backend/tripflow.db`, esegui una copia di sicurezza se contiene dati da conservare.
+- The application is a project under development, intended for local use and experimentation.
+- There is currently no account or authentication system for personal trips and their related APIs.
+- Phone numbers submitted for shared trips are only checked for their format (9 to 15 digits, with an optional `+`): TripFlow does not verify whether the number exists, is reachable, or actually belongs to the person who entered it.
+- Shared trips are publicly accessible. The owner token protects listing deletion, but it does not replace a complete user management system.
+- Do not publish real personal data on an Internet-facing instance without first implementing authentication, appropriate security measures, and HTTPS.
+- Maps and geographic search depend on external OpenStreetMap/Nominatim services, which are subject to their own availability and terms of use.
+- The SQLite database is local to each instance. Before removing or replacing `backend/tripflow.db`, create a backup if it contains data you want to keep.
 
-## Autore
+## Author
 
 **Alessandro Alzati**
 
 ---
 
-*TripFlow — Pianifica il viaggio, vivi l'esperienza.*
+*TripFlow — Plan your trip, live the experience.*

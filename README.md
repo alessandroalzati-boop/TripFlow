@@ -140,9 +140,6 @@ The frontend does not require a separate build step.
 - Do not publish real personal data on an Internet-facing instance without first implementing authentication, appropriate security measures, and HTTPS.
 - Maps and geographic search depend on external OpenStreetMap/Nominatim services, which are subject to their own availability and terms of use.
 - The SQLite database is local to each instance. Before removing or replacing `backend/tripflow.db`, create a backup if it contains data you want to keep.
-## Author
-
-**Alessandro Alzati**
 
 ---
 
